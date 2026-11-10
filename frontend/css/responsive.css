@@ -1,0 +1,120 @@
+
+/* =========================
+   1. CSS RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* =========================
+   2. GENERAL CONTAINER
+========================= */
+.container {
+    width: min(100% - 40px, 1200px);
+    margin-inline: auto;
+}
+
+/* =========================
+   3. IMAGES
+========================= */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =========================
+   4. FLEXIBLE LAYOUT
+========================= */
+.flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* =========================
+   5. GRID LAYOUT
+========================= */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* =========================
+   6. TABLET RESPONSIVENESS
+========================= */
+@media screen and (max-width: 992px) {
+
+    .container {
+        width: min(100% - 32px, 900px);
+    }
+
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* =========================
+   7. MOBILE RESPONSIVENESS
+========================= */
+@media screen and (max-width: 768px) {
+
+    .container {
+        width: calc(100% - 30px);
+    }
+
+    .flex-container {
+        flex-direction: column;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    button {
+        width: 100%;
+    }
+
+}
+
+/* =========================
+   8. SMALL MOBILE
+========================= */
+@media screen and (max-width: 480px) {
+
+    .container {
+        width: calc(100% - 24px);
+    }
+
+    body {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+}
