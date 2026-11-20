@@ -118,3 +118,52 @@ img {
     }
 
 }
+
+
+/* ==========================================================================
+   responsive.css — media queries (keep this file LAST in your <link> order
+   so it can override the other stylesheets)
+   ========================================================================== */
+ 
+/* ---------- Tablets (≤ 768px) ---------- */
+@media (max-width: 768px) {
+    .header-card h1 {
+        font-size: 2.4rem;
+    }
+ 
+    main section h2 {
+        font-size: 1.7rem;
+    }
+ 
+    .header-card,
+    #welcome-card,
+    #features-card,
+    #get-started-card,
+    #learn-more-card,
+    #footer-card {
+        margin: 14px;
+        padding: 16px;
+    }
+}
+ 
+/* ---------- Phones (≤ 480px) ---------- */
+@media (max-width: 480px) {
+    .header-card h1 {
+        font-size: 2rem;
+    }
+ 
+    main section p,
+    #features-card li {
+        font-size: 1rem;
+    }
+ 
+    .button-container {
+        flex-direction: column;
+        width: 100%;
+    }
+ 
+    .front {
+        padding: 12px 24px;
+        text-align: center;
+    }
+}

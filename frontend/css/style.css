@@ -24,8 +24,155 @@
   font-style: normal;
 }
 
-body {
-  background:linear-gradient(to left, #a8e6cf, #a0d8f1);
+/* ---------- Design tokens (change colors/sizes here, once) ---------- */
+:root {
+    --color-bg: #ffffff;
+    --color-surface: #f5f5f5;
+    --color-text: #222222;
+    --color-primary: hsl(345deg 100% 47%);
+    --color-primary-dark: hsl(340deg 100% 32%);
+    --color-primary-darker: hsl(340deg 100% 16%);
+ 
+    --radius-card: 20px;
+    --radius-button: 12px;
+    --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.1);
+ 
+    --space-card: 20px;
+    --max-width: 1100px;
 }
-
-
+ 
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+ 
+body {
+    margin: 0;
+    background:linear-gradient(to left, #a8e6cf, #a0d8f1);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.5;
+}
+ 
+img {
+    max-width: 100%;
+    display: block;
+}
+ 
+h1, h2, h3, p {
+    margin-top: 0;
+}
+ 
+a {
+    color: inherit;
+}
+ 
+/* ---------- Reusable card (replaces the 6 duplicated blocks) ---------- */
+.header-card,
+#welcome-card,
+#features-card,
+#get-started-card,
+#learn-more-card,
+#footer-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-card);
+    margin: var(--space-card);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+ 
+/* ---------- 3D "pushable" button ---------- */
+.pushable {
+    position: relative;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    outline-offset: 4px;
+    text-decoration: none; /* needed because it's also used on <a> tags */
+    transition: filter 250ms;
+}
+ 
+.shadow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-button);
+    background: hsl(0deg 0% 0% / 0.25);
+    will-change: transform;
+    transform: translateY(2px);
+    transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+ 
+.edge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-button);
+    background: linear-gradient(
+        to left,
+        var(--color-primary-darker) 0%,
+        var(--color-primary-dark) 8%,
+        var(--color-primary-dark) 92%,
+        var(--color-primary-darker) 100%
+    );
+}
+ 
+.front {
+    display: block;
+    position: relative;
+    padding: 12px 42px;
+    border-radius: var(--radius-button);
+    font-size: 1.25rem;
+    color: white;
+    background: var(--color-primary);
+    will-change: transform;
+    transform: translateY(-4px);
+    transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+ 
+.pushable:hover {
+    filter: brightness(110%);
+}
+ 
+.pushable:hover .front {
+    transform: translateY(-6px);
+    transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
+}
+ 
+.pushable:active .front {
+    transform: translateY(-2px);
+    transition: transform 34ms;
+}
+ 
+.pushable:hover .shadow {
+    transform: translateY(4px);
+    transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
+}
+ 
+.pushable:active .shadow {
+    transform: translateY(1px);
+    transition: transform 34ms;
+}
+ 
+.pushable:focus:not(:focus-visible) {
+    outline: none;
+}
+ 
+.button-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
