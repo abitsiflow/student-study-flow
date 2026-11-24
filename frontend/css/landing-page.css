@@ -1,71 +1,102 @@
 /* ==========================================================================
    landing-page.css — styles that only apply to the landing page
+   Sections: hero, main layout, card text, features, call to action, footer
    ========================================================================== */
 
-/* ---------- Header ---------- */
-header {
-    width: 100%;
+
+/* ---------- Hero ---------- */
+.hero {
+    padding-block: clamp(40px, 7vw, 80px) 32px;
 }
 
-.header-card h1 {
-    margin-bottom: 8px;
-    font-size: 3rem;
-}
-
-.header-card p {
-    margin-bottom: 0;
-}
-
-/* ---------- Main content ---------- */
-main {
-    max-width: var(--max-width);
-    margin: 0 auto;
-}
-
-main section h2 {
-    font-size: 2rem;
+.hero h1 {
     margin-bottom: 12px;
+    font-size: clamp(3.5rem, 11vw, 6.5rem);
+    line-height: 0.95;
+    color: var(--color-primary-darker);
+    /* Hard offset shadow echoes the 3D buttons */
+    text-shadow: 4px 4px 0 var(--color-primary);
 }
 
-main section p {
-    max-width: 65ch;
-    font-size: 1.1rem;
+.hero p {
+    max-width: 32ch;
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
 }
 
-/* ---------- Welcome ---------- */
-#welcome-card {
-    /* page-specific tweaks go here */
+
+/* ---------- Main layout (desktop) ----------
+   Left column: welcome + learn more.  Right column: features, full height.
+   Bottom row: call to action across both columns.                         */
+main {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+        "welcome features"
+        "learn   features"
+        "start   start";
+    gap: var(--space-gap);
 }
+
+#welcome-card     { grid-area: welcome; }
+#features-card    { grid-area: features; }
+#learn-more-card  { grid-area: learn; }
+#get-started-card { grid-area: start; }
+
+
+/* ---------- Card text ---------- */
+main h2 {
+    margin-bottom: 12px;
+    font-size: 2.2rem;
+}
+
+main p {
+    max-width: 55ch;
+}
+
 
 /* ---------- Features ---------- */
-#features-card ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    text-align: left;
+.features {
+    display: grid;
+    gap: 14px;
+    width: 100%;
+    margin-top: 8px;
 }
 
-#features-card li {
-    padding: 8px 0;
-    font-size: 1.1rem;
+.features li {
+    padding: 14px 18px;
+    background-color: var(--color-primary-tint);
+    border-left: 6px solid var(--color-primary);
+    border-radius: 6px 16px 16px 6px;
 }
 
-/* ---------- Learn more ---------- */
-#learn-more-card {
-    /* page-specific tweaks go here */
+.features strong {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--color-primary-dark);
 }
 
-/* ---------- Get started (white card, no shadow) ---------- */
+
+/* ---------- Call to action: text on the left, buttons on the right ---------- */
 #get-started-card {
-    background-color: var(--color-bg);
-    box-shadow: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-gap);
+    padding: 36px 40px;
 }
+
+#get-started-card h2 {
+    margin-bottom: 8px;
+}
+
+#get-started-card .button-container {
+    margin-top: 0;
+}
+
 
 /* ---------- Footer ---------- */
-#footer-card {
-    font-size: 0.9rem;
-}
-
-#footer-card p {
-    margin-bottom: 0;
+.site-footer {
+    padding-block: 36px 40px;
+    font-size: 1rem;
 }
