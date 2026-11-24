@@ -4,68 +4,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Flow - Landing Page</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@300;400;900&display=swap" rel="stylesheet">
+
+    <!-- Order matters: responsive.css must stay last -->
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/landing-page.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-    <header>
-        <div class="header-card">
-            <h1 class="londrina-solid-black">Student Flow</h1>
-            <p class="londrina-solid-black">lorem ipsum dolor sit amet</p>
-        </div>   
-         
-        </header>
 
-    <main>
-        <section id="welcome-card" class="londrina-solid-regular welcome-card">
+    <header class="hero container">
+        <h1>Student Flow</h1>
+        <p>Plan your assignments, track your deadlines, stay ahead of the semester.</p>
+    </header>
+
+    <main class="container">
+        <section id="welcome-card" class="card">
             <h2>Welcome to Student Flow</h2>
             <p>Student Flow is a web application designed to help students manage their academic tasks and stay organized. With Student Flow, you can easily track your assignments, deadlines, and progress throughout the semester.</p>
         </section>
-        
-        <section id="features-card" class="londrina-solid-regular">
+
+        <section id="features-card" class="card">
             <h2>Features</h2>
-            <ul>
-                <li>Task Management: Create, edit, and delete tasks with due dates and priorities.</li>
-                <li>Progress Tracking: Monitor your progress on assignments and projects.</li>
-                <li>Notifications: Receive reminders for upcoming deadlines.</li>
-                <li>User-Friendly Interface: Intuitive design for easy navigation.</li>
+            <ul class="features">
+                <li><strong>Task management</strong> Create, edit, and delete tasks with due dates and priorities.</li>
+                <li><strong>Progress tracking</strong> Monitor your progress on assignments and projects.</li>
+                <li><strong>Notifications</strong> Receive reminders for upcoming deadlines.</li>
+                <li><strong>User-friendly interface</strong> Intuitive design for easy navigation.</li>
             </ul>
         </section>
 
-        <section id="learn-more-card" class="londrina-solid-regular">
+        <section id="learn-more-card" class="card">
             <h2>Learn More</h2>
             <p>Discover how Student Flow can enhance your academic experience and help you achieve your goals.</p>
-            
             <div class="button-container">
-                <button class="pushable">
+                <button class="pushable" type="button">
                     <span class="shadow"></span>
                     <span class="edge"></span>
-                    <span class="front"> Push me </span>
+                    <span class="front">Learn more</span>
                 </button>
             </div>
         </section>
 
-        <section id="get-started-card" class="londrina-solid-regular">
-            <h2>Let's Get Started</h2>
-            <p>To get started with Student Flow, please register for an account or log in if you already have one.</p>
-        
+        <section id="get-started-card" class="card card--dark">
+            <div class="cta-text">
+                <h2>Let's Get Started</h2>
+                <p>To get started with Student Flow, please register for an account or log in if you already have one.</p>
+            </div>
             <div class="button-container">
                 <a href="register.html" class="pushable">
-                        <span class="shadow"></span>
-                        <span class="edge"></span>
-                        <span class="front"> Register </span>
-                </a>
-                <a href="login.html" class="pushable">
                     <span class="shadow"></span>
                     <span class="edge"></span>
-                    <span class="front"> Login </span>
+                    <span class="front">Register</span>
+                </a>
+                <a href="login.html" class="pushable pushable--light">
+                    <span class="shadow"></span>
+                    <span class="edge"></span>
+                    <span class="front">Login</span>
                 </a>
             </div>
         </section>
     </main>
-    
-    <footer id="footer-card" class="londrina-solid-regular">
+
+    <footer class="site-footer container">
         <p>&copy; 2026 Student Flow. All rights reserved.</p>
     </footer>
 

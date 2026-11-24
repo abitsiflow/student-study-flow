@@ -1,192 +1,238 @@
-@import url('https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@100;300;400;900&display=swap');
+/* ==========================================================================
+   style.css — design tokens, reset, base styles, shared components
+   Sections:
+     1. Design tokens
+     2. Reset
+     3. Base
+     4. Cards
+     5. 3D "pushable" button
+   ========================================================================== */
 
-.londrina-solid-thin {
-  font-family: "Londrina Solid", sans-serif;
-  font-weight: 100;
-  font-style: normal;
-}
 
-.londrina-solid-light {
-  font-family: "Londrina Solid", sans-serif;
-  font-weight: 300;
-  font-style: normal;
-}
-
-.londrina-solid-regular {
-  font-family: "Londrina Solid", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.londrina-solid-black {
-  font-family: "Londrina Solid", sans-serif;
-  font-weight: 900;
-  font-style: normal;
-}
-
-/* ---------- Design tokens (change colors/sizes here, once) ---------- */
+/* ---------- 1. Design tokens (change colors / sizes here, once) ---------- */
 :root {
-    --color-bg: #ffffff;
-    --color-surface: #f5f5f5;
-    --color-text: #222222;
-    --color-primary: hsl(345deg 100% 47%);
-    --color-primary-dark: hsl(340deg 100% 32%);
-    --color-primary-darker: hsl(340deg 100% 16%);
- 
-    --radius-card: 20px;
+    /* Typography */
+    --font-main: "Londrina Solid", system-ui, sans-serif;
+
+    /* Colors */
+    --color-text:           #2a1a21;
+    --color-surface:        #ffffff;
+    --color-mint:           #a8e6cf;
+    --color-sky:            #a0d8f1;
+    --color-primary:        hsl(345 100% 47%);
+    --color-primary-dark:   hsl(340 100% 32%);
+    --color-primary-darker: hsl(340 100% 16%);
+    --color-primary-tint:   hsl(345 100% 96%);
+
+    /* Shape */
+    --radius-card:   28px;
     --radius-button: 12px;
-    --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.1);
- 
-    --space-card: 20px;
-    --max-width: 1100px;
+    --shadow-card:   0 6px 0 hsl(340 100% 16% / 0.15);
+
+    /* Spacing */
+    --space-card: 28px;
+    --space-gap:  24px;
+    --max-width:  1100px;
 }
- 
-/* ---------- Reset ---------- */
+
+
+/* ---------- 2. Reset ---------- */
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
- 
-body {
+
+body,
+h1, h2, h3,
+p, ul {
     margin: 0;
-    background:linear-gradient(to left, #a8e6cf, #a0d8f1);
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    line-height: 1.5;
 }
- 
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
 img {
-    max-width: 100%;
     display: block;
+    max-width: 100%;
+    height: auto;
 }
- 
-h1, h2, h3, p {
-    margin-top: 0;
+
+
+/* ---------- 3. Base ---------- */
+html {
+    scroll-behavior: smooth;
 }
- 
+
+body {
+    min-height: 100vh;
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-mint); /* fallback */
+    background-image: linear-gradient(to left, var(--color-mint), var(--color-sky));
+    background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 900;
+    line-height: 1.1;
+}
+
 a {
     color: inherit;
 }
- 
-/* ---------- Reusable card (replaces the 6 duplicated blocks) ---------- */
-.header-card,
-#welcome-card,
-#get-started-card,
-#learn-more-card,
-#footer-card {
+
+:focus-visible {
+    outline: 3px solid var(--color-primary-darker);
+    outline-offset: 4px;
+}
+
+
+/* ---------- Page container: header, main and footer all share this width ---------- */
+.container {
+    width: min(100% - 48px, var(--max-width));
+    margin-inline: auto;
+}
+
+
+/* ---------- 4. Cards ---------- */
+.card {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    text-align: center;
     padding: var(--space-card);
-    margin: var(--space-card);
+    text-align: left;
     background-color: var(--color-surface);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
 }
 
-#features-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: var(--space-card);
-    padding-left: 20px;
-    margin: var(--space-card);
-    background-color: var(--color-surface);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
+/* Dark variant: the one bold block on the page */
+.card--dark {
+    color: #ffffff;
+    background-color: var(--color-primary-darker);
+    box-shadow: none;
 }
 
 
-/* ---------- 3D "pushable" button ---------- */
+/* ---------- 5. 3D "pushable" button ---------- */
 .pushable {
+    /* Colors are variables so variants only change these four lines */
+    --front-bg:   var(--color-primary);
+    --front-text: #ffffff;
+    --edge-light: var(--color-primary-dark);
+    --edge-deep:  var(--color-primary-darker);
+
     position: relative;
+    display: inline-block;
+    padding: 0;
     border: none;
     background: transparent;
-    padding: 0;
+    font: inherit;
     cursor: pointer;
+    text-decoration: none;          /* also used on <a> tags */
     outline-offset: 4px;
-    text-decoration: none; /* needed because it's also used on <a> tags */
     transition: filter 250ms;
 }
- 
-.shadow {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+
+/* Light variant for secondary actions */
+.pushable--light {
+    --front-bg:   #ffffff;
+    --front-text: var(--color-primary-darker);
+    --edge-light: #c9b6bf;
+    --edge-deep:  #8f7883;
+}
+
+.pushable .shadow,
+.pushable .edge,
+.pushable .front {
     border-radius: var(--radius-button);
-    background: hsl(0deg 0% 0% / 0.25);
-    will-change: transform;
+}
+
+.pushable .shadow,
+.pushable .edge {
+    position: absolute;
+    inset: 0;
+}
+
+.pushable .shadow {
+    background: hsl(0 0% 0% / 0.25);
     transform: translateY(2px);
     transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
+    will-change: transform;
 }
- 
-.edge {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: var(--radius-button);
+
+.pushable .edge {
     background: linear-gradient(
         to left,
-        var(--color-primary-darker) 0%,
-        var(--color-primary-dark) 8%,
-        var(--color-primary-dark) 92%,
-        var(--color-primary-darker) 100%
+        var(--edge-deep)  0%,
+        var(--edge-light) 8%,
+        var(--edge-light) 92%,
+        var(--edge-deep)  100%
     );
 }
- 
-.front {
-    display: block;
+
+.pushable .front {
     position: relative;
+    display: block;
     padding: 12px 42px;
-    border-radius: var(--radius-button);
-    font-size: 1.25rem;
-    color: white;
-    background: var(--color-primary);
-    will-change: transform;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--front-text);
+    background: var(--front-bg);
     transform: translateY(-4px);
     transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
+    will-change: transform;
 }
- 
+
+/* Hover */
 .pushable:hover {
     filter: brightness(110%);
 }
- 
+
 .pushable:hover .front {
     transform: translateY(-6px);
     transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
 }
- 
-.pushable:active .front {
-    transform: translateY(-2px);
-    transition: transform 34ms;
-}
- 
+
 .pushable:hover .shadow {
     transform: translateY(4px);
     transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
 }
- 
+
+/* Pressed */
+.pushable:active .front {
+    transform: translateY(-2px);
+    transition: transform 34ms;
+}
+
 .pushable:active .shadow {
     transform: translateY(1px);
     transition: transform 34ms;
 }
- 
-.pushable:focus:not(:focus-visible) {
-    outline: none;
-}
- 
+
 .button-container {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 20px;
+    margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    .pushable,
+    .pushable .front,
+    .pushable .shadow {
+        transition: none;
+    }
 }
