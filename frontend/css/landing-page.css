@@ -167,31 +167,37 @@ main .card p {
 /* ---------- Feature list ---------- */
 .features {
     display: grid;
-    gap: 12px;
+    gap: 10px;
     width: 100%;
-    margin-top: 8px;
+    margin-top: 14px;
     counter-reset: feature;
+}
+
+.features-intro {
+    max-width: 38ch;
+    margin-top: 2px;
+    color: #62677e;
+    font-size: 0.96rem;
+    line-height: 1.6;
 }
 
 .features li {
     display: grid;
-    grid-template-columns: 42px minmax(0, 1fr);
-    align-items: center;
-    gap: 14px;
-    min-height: 76px;
-    padding: 14px 16px;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: start;
+    gap: 13px;
+    min-height: 82px;
+    padding: 14px;
     color: #656a80;
     border: 1px solid #eceef6;
-    border-radius: 18px;
+    border-radius: 16px;
     background: #f8f9fd;
     counter-increment: feature;
-    font-size: 0.98rem;
-    line-height: 1.5;
 }
 
 .features li::before {
     display: grid;
-    width: 40px;
+    width: 38px;
     aspect-ratio: 1;
     place-items: center;
     color: #5b4acb;
@@ -203,11 +209,23 @@ main .card p {
     letter-spacing: 0.02em;
 }
 
+.feature-copy {
+    display: grid;
+    min-width: 0;
+    gap: 4px;
+}
+
 .features strong {
-    display: block;
     color: #292d4a;
-    font-size: 1.02rem;
-    font-weight: 700;
+    font-size: 0.98rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.feature-copy span {
+    color: #656a80;
+    font-size: 0.88rem;
+    line-height: 1.55;
 }
 
 /* ---------- Learn more and primary actions ---------- */
