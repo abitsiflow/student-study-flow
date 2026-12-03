@@ -1,4 +1,17 @@
-* {
-    padding: 0;
-    margin: 0;
+.auth-layout {
+    width: min(100% - 40px, 500px);
+}
+
+.register-card .auth-heading {
+    margin-bottom: 24px;
+}
+
+.auth-form--register {
+    gap: 15px;
+}
+
+@media (max-width: 480px) {
+    .auth-layout {
+        width: min(100% - 32px, 500px);
+    }
 }

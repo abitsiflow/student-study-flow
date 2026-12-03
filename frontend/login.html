@@ -4,25 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Flow - Login</title>
+    <script src="js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
-<body>
-    <main>
-            <form action="login.html" method="POST">
-                <label for="username">Username:</label>
-                <input type="text" id="username" name="username">
+<body class="auth-page">
+    <main class="auth-layout container">
+        <a class="auth-brand" href="landing-page.html" aria-label="Student Flow home">
+            <span class="auth-brand__mark" aria-hidden="true">S</span>
+            <span>Student Flow</span>
+        </a>
 
-                <label for="password">Password:</label>
-                <input type="password" id="password" name="password">
-                <button type="submit">Login</button>
-                <p>Don't have an account? <a href="register.html">Sign up here!</a></p>
+        <section class="auth-card" aria-labelledby="login-title">
+            <div class="auth-heading">
+                <p class="auth-eyebrow">YOUR SEMESTER, IN FLOW</p>
+                <h1 id="login-title">Welcome back</h1>
+                <p>Sign in to continue organizing your coursework.</p>
+            </div>
+
+            <form class="auth-form" action="login.html" method="POST">
+                <div class="form-field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" autocomplete="username" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password"  required>
+                </div>
+
+                <button type="submit">Sign in</button>
+                <p class="auth-switch">New to Student Flow? <a href="register.html">Create an account</a></p>
             </form>
+        </section>
     </main>
 
-       <footer>
-                <p>&copy; 2026 Student Flow. All rights reserved.</p>
-        </footer>
+    <footer class="auth-footer">
+        <p>&copy; 2026 Student Flow. All rights reserved.</p>
+    </footer>
 </body>
 </html>

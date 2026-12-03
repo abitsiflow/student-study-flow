@@ -3,31 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Flow - Register</title>
+    <title>Student Flow - Create an Account</title>
+    <script src="js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
     <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="css/theme.css">
 </head>
-<body>
-      <header>
-            <h1>Register</h1>
-        </header>
+<body class="auth-page">
+    <main class="auth-layout container">
+        <a class="auth-brand" href="landing-page.html" aria-label="Student Flow home">
+            <span class="auth-brand__mark" aria-hidden="true">S</span>
+            <span>Student Flow</span>
+        </a>
 
-    <main>
-        <form action="register.html" method="POST">
-            <label for="Full-Name">Full Name:</label>
-            <input type="text" id="Full-Name" name="Full Name">
+        <section class="auth-card register-card" aria-labelledby="register-title">
+            <div class="auth-heading">
+                <p class="auth-eyebrow">START WITH A CLEAR PLAN</p>
+                <h1 id="register-title">Create your account</h1>
+                <p>Set up your profile to keep coursework and deadlines organized.</p>
+            </div>
 
-            <label for="Email">Email:</label>
-            <input type="email" id="Email" name="Email">
+            <form class="auth-form auth-form--register" action="register.html" method="POST">
+                <div class="form-field">
+                    <label for="full-name">Full name</label>
+                    <input type="text" id="full-name" name="full_name" autocomplete="name" placeholder="E.g. John Doe" required>
+                </div>
 
-            <label for="Password">Password:</label>
-            <input type="password" id="Password" name="Password">
-            <button type="submit">Register</button>
-        </form>
+                <div class="form-field">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" autocomplete="email" placeholder="e.g., you@example.com" required>
+                </div>
 
+                <div class="form-field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="new-password" placeholder="E.g., MySecurePassword123" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="confirm-password">Confirm password</label>
+                    <input type="password" id="confirm-password" name="confirm_password" autocomplete="new-password" placeholder="E.g., MySecurePassword123" required>
+                </div>
+
+                <button type="submit">Create account</button>
+                <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+            </form>
+        </section>
     </main>
 
-    <footer>&copy; 2026 Student Flow. All rights reserved.</footer>
+    <footer class="auth-footer">
+        <p>&copy; 2026 Student Flow. All rights reserved.</p>
+    </footer>
 </body>
 </html>
