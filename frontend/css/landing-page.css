@@ -55,7 +55,7 @@ body {
 
 .hero::after {
     display: block;
-    order: -1;
+    order: -2;
     width: fit-content;
     margin-bottom: 22px;
     padding: 8px 13px;
@@ -67,6 +67,19 @@ body {
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.14em;
+}
+
+.hero__logo {
+    position: relative;
+    z-index: 1;
+    order: -1;
+    width: min(100%, 360px);
+    margin-bottom: 24px;
+    padding: 8px 14px;
+    border: 1px solid rgb(255 255 255 / 75%);
+    border-radius: 20px;
+    background: rgb(255 255 255 / 96%);
+    box-shadow: 0 8px 24px rgb(12 16 45 / 14%);
 }
 
 .hero h1 {

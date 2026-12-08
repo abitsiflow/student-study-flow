@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="248" viewBox="0 0 780 248" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="32" y1="0" x2="750" y2="248" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f7f8fc"/>
+      <stop offset="1" stop-color="#eef0ff"/>
+    </linearGradient>
+    <filter id="shadow" x="16" y="18" width="748" height="220" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <g id="dashboard" stroke="#6554d7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.25" y="3.25" width="7.4" height="7.4" rx="1.7"/>
+      <rect x="13.35" y="3.25" width="7.4" height="4.25" rx="1.5"/>
+      <rect x="13.35" y="10.5" width="7.4" height="10.25" rx="1.7"/>
+      <rect x="3.25" y="13.35" width="7.4" height="7.4" rx="1.7"/>
+    </g>
+    <g id="subjects" stroke="#6554d7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.5 5.2c3.1-.95 5.95-.22 8.5 2.05v12.1c-2.55-2.27-5.4-3-8.5-2.05z"/>
+      <path d="M20.5 5.2c-3.1-.95-5.95-.22-8.5 2.05v12.1c2.55-2.27 5.4-3 8.5-2.05z"/>
+      <path d="M6.2 8.7c1.5-.18 2.8.12 4 1M17.8 8.7c-1.5-.18-2.8.12-4 1"/>
+    </g>
+    <g id="tasks" stroke="#6554d7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="4.5" width="14" height="17" rx="2"/>
+      <path d="M9 4.5v-1A1.5 1.5 0 0 1 10.5 2h3A1.5 1.5 0 0 1 15 3.5v1"/>
+      <path d="m8.25 11.5 1.35 1.35 2.2-2.5M14.5 12h2.25M8.25 17l1.35 1.35 2.2-2.5M14.5 17.5h2.25"/>
+    </g>
+  </defs>
+  <rect width="780" height="248" rx="28" fill="url(#bg)"/>
+  <rect x="34" y="35" width="712" height="188" rx="24" fill="#222344" opacity=".12" filter="url(#shadow)"/>
+  <rect x="28" y="28" width="724" height="188" rx="24" fill="#fff"/>
+  <path d="M269.5 50v144M510.5 50v144" stroke="#e8e9f2"/>
+  <g transform="translate(137 76)"><rect width="72" height="72" rx="22" fill="#f0efff"/><g transform="translate(24 24) scale(1.1)"><use href="#dashboard"/></g></g>
+  <g transform="translate(378 76)"><rect width="72" height="72" rx="22" fill="#f0efff"/><g transform="translate(24 24) scale(1.1)"><use href="#subjects"/></g></g>
+  <g transform="translate(619 76)"><rect width="72" height="72" rx="22" fill="#f0efff"/><g transform="translate(24 24) scale(1.1)"><use href="#tasks"/></g></g>
+  <g fill="#282b48" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="650" text-anchor="middle">
+    <text x="173" y="180">Dashboard</text>
+    <text x="414" y="180">Subjects</text>
+    <text x="655" y="180">Tasks</text>
+  </g>
+</svg>
