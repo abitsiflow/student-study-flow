@@ -69,19 +69,26 @@ body {
     letter-spacing: 0.14em;
 }
 
-.hero__logo {
+.hero_logo {
     position: relative;
     z-index: 1;
     order: -1;
     width: min(100%, 360px);
     margin-bottom: 24px;
     padding: 8px 14px;
-    border: 1px solid rgb(255 255 255 / 75%);
+    border: 1px solid rgb(255 255 255 / 35%);
     border-radius: 20px;
-    background: rgb(255 255 255 / 96%);
-    box-shadow: 0 8px 24px rgb(12 16 45 / 14%);
+    background: linear-gradient(
+        135deg,
+        rgb(255 255 255 / 22%),
+        rgb(255 255 255 / 8%)
+    );
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    box-shadow:
+        0 8px 32px rgb(12 16 45 / 18%),
+        inset 0 1px 0 rgb(255 255 255 / 45%);
 }
-
 .hero h1 {
     max-width: 12ch;
     margin-bottom: 18px;

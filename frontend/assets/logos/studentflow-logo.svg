@@ -1,13 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 96" role="img" aria-labelledby="title">
-  <title id="title">StudentFlow</title>
+  <title id="title">StudentFlow glass logo</title>
   <defs>
-    <linearGradient id="tile" x1="12" y1="8" x2="84" y2="88" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8174F2"/>
-      <stop offset="1" stop-color="#5645C2"/>
+    <linearGradient id="glass-fill" x1="8" y1="5" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".2"/>
+      <stop offset=".52" stop-color="#c8beff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#8df2dc" stop-opacity=".12"/>
     </linearGradient>
+    <linearGradient id="glass-rim" x1="8" y1="8" x2="86" y2="88" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".94"/>
+      <stop offset=".58" stop-color="#d8d2ff" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#aaf6e7" stop-opacity=".82"/>
+    </linearGradient>
+    <linearGradient id="glass-mark" x1="29" y1="26" x2="67" y2="72" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset=".58" stop-color="#e5e0ff"/>
+      <stop offset="1" stop-color="#b7fff0"/>
+    </linearGradient>
+    <linearGradient id="glass-shine" x1="14" y1="12" x2="70" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="wordmark-flow" x1="318" y1="34" x2="420" y2="70" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e1ddff"/>
+      <stop offset="1" stop-color="#aef8e8"/>
+    </linearGradient>
+    <filter id="mark-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="0" stdDeviation="1.7" flood-color="#c8c0ff" flood-opacity=".38"/>
+    </filter>
+    <clipPath id="glass-clip">
+      <rect x="2" y="2" width="92" height="92" rx="26"/>
+    </clipPath>
   </defs>
-  <rect x="2" y="2" width="92" height="92" rx="26" fill="url(#tile)"/>
-  <path d="M29 27h24c9 0 13 4 13 11s-4 11-13 11H43c-9 0-13 4-13 11s4 11 13 11h16" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"/>
-  <circle cx="66" cy="71" r="5" fill="#69E0C2"/>
-  <text x="118" y="64" fill="#202344" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="48" font-weight="750" letter-spacing="-2.2">Student<tspan fill="#6554D7">Flow</tspan></text>
+  <rect x="2" y="2" width="92" height="92" rx="26" fill="url(#glass-fill)" stroke="url(#glass-rim)" stroke-width="1.6"/>
+  <path d="M27 3.2h27L28 91H3.2V27A23.8 23.8 0 0 1 27 3.2Z" fill="url(#glass-shine)" clip-path="url(#glass-clip)" opacity=".48"/>
+  <path d="M28 3.2h37M3.2 29v-2A23.8 23.8 0 0 1 27 3.2" fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".72" stroke-width="1.5"/>
+  <path d="M29 27h24c9 0 13 4 13 11s-4 11-13 11H43c-9 0-13 4-13 11s4 11 13 11h16" fill="none" stroke="url(#glass-mark)" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" filter="url(#mark-glow)"/>
+  <circle cx="66" cy="71" r="5" fill="#a8f8e8" stroke="#fff" stroke-opacity=".68" stroke-width="1"/>
+  <text x="118" y="64" fill="#fff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="48" font-weight="750" letter-spacing="-2.2">Student<tspan fill="url(#wordmark-flow)">Flow</tspan></text>
 </svg>
