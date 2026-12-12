@@ -2,9 +2,9 @@
   <title id="title">StudentFlow glass mark</title>
   <defs>
     <linearGradient id="glass-fill" x1="8" y1="5" x2="88" y2="92" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fff" stop-opacity=".2"/>
-      <stop offset=".52" stop-color="#c8beff" stop-opacity=".1"/>
-      <stop offset="1" stop-color="#8df2dc" stop-opacity=".12"/>
+      <stop stop-color="#29264a"/>
+      <stop offset=".52" stop-color="#252943"/>
+      <stop offset="1" stop-color="#18443f"/>
     </linearGradient>
     <linearGradient id="glass-rim" x1="8" y1="8" x2="86" y2="88" gradientUnits="userSpaceOnUse">
       <stop stop-color="#fff" stop-opacity=".94"/>
