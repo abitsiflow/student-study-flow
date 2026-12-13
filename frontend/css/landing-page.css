@@ -83,16 +83,29 @@
     box-shadow: 0 0 0 42px rgb(255 255 255 / 3%), 0 0 0 88px rgb(255 255 255 / 2%);
     content: "";
     pointer-events: none;
-    animation: hero-orb-drift 14s ease-in-out infinite alternate;
 }
 
-@keyframes hero-orb-drift {
-    0% {
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-    100% {
-        transform: translate3d(-28px, 24px, 0) scale(1.07);
-    }
+.hero::after {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: 72%;
+    height: 155%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 50% 50%,
+        rgb(141 129 250 / 26%) 0%,
+        rgb(109 92 232 / 14%) 36%,
+        rgb(66 194 169 / 6%) 58%,
+        rgb(141 129 250 / 0%) 74%
+    );
+    content: "";
+    pointer-events: none;
+    opacity: var(--hero-glow-opacity, 0.55);
+    transform: translate3d(calc(-50% + var(--hero-glow-x, 0px)), -50%, 0);
+    transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease;
+    will-change: transform, opacity;
 }
 
 .hero__content {
@@ -509,10 +522,7 @@ html[data-theme="dark"] #learn-more-card {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero::before {
-        animation: none;
-    }
-
+    .hero::after,
     .landing-card {
         transition: none;
     }
