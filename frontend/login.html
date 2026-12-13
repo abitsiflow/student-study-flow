@@ -3,50 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Flow - Login</title>
+    <title>StudentFlow — Sign in</title>
     <script src="js/theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="assets/logos/studentflow-mark.svg">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/auth.css">
     <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/auth.js" defer></script>
 </head>
 <body class="auth-page">
-    <main class="auth-layout container">
-        <a class="auth-brand" href="landing-page.html" aria-label="Student Flow home">
-            <img class="auth-brand__mark" src="assets/logos/studentflow-mark.svg" alt="">
-            <span>StudentFlow</span>
-        </a>
+    <a class="skip-link" href="#login-form">Skip to sign in form</a>
+
+    <main class="auth-layout">
+        <header class="auth-topbar">
+            <a class="auth-brand" href="landing-page.html" aria-label="StudentFlow home">
+                <img class="auth-brand__mark" src="assets/logos/studentflow-mark.svg" alt="" width="36" height="36">
+                <span>StudentFlow</span>
+            </a>
+            <div data-theme-slot></div>
+        </header>
 
         <section class="auth-card" aria-labelledby="login-title">
             <div class="auth-heading">
-                <p class="auth-eyebrow">YOUR SEMESTER, IN FLOW</p>
+                <p class="eyebrow auth-eyebrow">Your semester, in flow</p>
                 <h1 id="login-title">Welcome back</h1>
-                <p>Sign in to continue organizing your coursework.</p>
+                <p>Sign in with your email to continue organizing your coursework.</p>
             </div>
 
-            <form class="auth-form" action="login.html" method="POST">
+            <form id="login-form" class="auth-form" data-auth-form="login" action="pages/dashboard.html" method="POST" novalidate>
+                <div class="form-alert" data-auth-alert role="alert" aria-live="polite" hidden></div>
+
                 <div class="form-field">
-                    <label for="username">Username</label>
-                    <input type="text" id="username" name="username" autocomplete="username" required>
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="email"
+                        placeholder="you@university.edu"
+                        aria-describedby="email-error"
+                        required
+                    >
+                    <p class="field-error" id="email-error" hidden></p>
                 </div>
 
                 <div class="form-field">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" autocomplete="current-password"  required>
+                    <div class="input-wrap input-wrap--password">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            autocomplete="current-password"
+                            placeholder="Enter your password"
+                            aria-describedby="password-error"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-toggle-password="password"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        ></button>
+                    </div>
+                    <p class="field-error" id="password-error" hidden></p>
                 </div>
 
-                <button type="submit">Sign in</button>
-                <p class="auth-switch">New to Student Flow? <a href="register.html">Create an account</a></p>
+                <button type="submit" class="btn btn--primary auth-submit">Sign in</button>
+                <p class="auth-switch">New to StudentFlow? <a href="register.html">Create an account</a></p>
             </form>
         </section>
     </main>
 
     <footer class="auth-footer">
-        <p>&copy; 2026 Student Flow. All rights reserved.</p>
+        <p>&copy; 2026 StudentFlow. All rights reserved.</p>
     </footer>
 </body>
 </html>

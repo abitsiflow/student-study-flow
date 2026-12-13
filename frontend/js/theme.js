@@ -16,7 +16,7 @@
         try {
             window.localStorage.setItem(storageKey, theme);
         } catch {
-            // The toggle still works for the current page when storage is unavailable.
+            // The toggle still works for the current session when storage is unavailable.
         }
     };
 
@@ -34,16 +34,16 @@
         if (!toggle) return;
 
         const isDark = root.dataset.theme === "dark";
-        const nextLabel = isDark ? "Light mode" : "Dark mode";
-        toggle.setAttribute("aria-label", `Switch to ${nextLabel.toLowerCase()}`);
+        const nextLabel = isDark ? "Light" : "Dark";
+        toggle.setAttribute("aria-label", `Switch to ${nextLabel.toLowerCase()} mode`);
         toggle.setAttribute("aria-pressed", String(isDark));
-        toggle.innerHTML = `<span class="theme-toggle__icon">${iconMarkup(isDark ? "dark" : "light")}</span><span>${nextLabel}</span>`;
+        toggle.innerHTML = `<span class="theme-toggle__icon">${iconMarkup(isDark ? "dark" : "light")}</span><span class="theme-toggle__label">${nextLabel}</span>`;
     };
 
     const applyTheme = (theme, { animate = false, save = false } = {}) => {
         if (animate) {
             root.classList.add("theme-transition");
-            window.setTimeout(() => root.classList.remove("theme-transition"), 420);
+            window.setTimeout(() => root.classList.remove("theme-transition"), 360);
         }
 
         root.dataset.theme = theme;
@@ -55,8 +55,9 @@
     const mountToggle = () => {
         if (document.querySelector(".theme-toggle")) return;
 
+        const slot = document.querySelector("[data-theme-slot]");
         toggle = document.createElement("button");
-        toggle.className = "theme-toggle";
+        toggle.className = slot ? "theme-toggle" : "theme-toggle theme-toggle--floating";
         toggle.type = "button";
         toggle.addEventListener("click", () => {
             const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
@@ -66,7 +67,13 @@
             toggle.classList.add("is-animating");
         });
         toggle.addEventListener("animationend", () => toggle.classList.remove("is-animating"));
-        document.body.append(toggle);
+
+        if (slot) {
+            slot.append(toggle);
+        } else {
+            document.body.append(toggle);
+        }
+
         updateToggle();
     };
 

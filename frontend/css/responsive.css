@@ -1,55 +1,27 @@
 /* ==========================================================================
-   responsive.css — media queries only
-   Keep this file LAST in the <link> order so it can override the others.
+   responsive.css — Shared Responsive Overrides
+   Loaded last in <head> so media queries cleanly override base & page rules.
    ========================================================================== */
 
-
-/* ---------- Tablets and below (≤ 768px): one column ---------- */
 @media (max-width: 768px) {
-    main {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "welcome"
-            "features"
-            "learn"
-            "start";
-        gap: 16px;
-    }
-
-    .card {
-        padding: 22px;
-    }
-
-    main h2 {
-        font-size: 1.9rem;
-    }
-
-    #get-started-card {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 26px 22px;
-    }
-}
-
-
-/* ---------- Phones (≤ 480px) ---------- */
-@media (max-width: 480px) {
-    body {
-        font-size: 1.1rem;
-    }
-
     .container {
         width: min(100% - 32px, var(--max-width));
     }
 
+    .card {
+        padding: 22px;
+        border-radius: 20px;
+    }
+}
+
+@media (max-width: 480px) {
     .button-container {
         flex-direction: column;
         align-items: stretch;
         width: 100%;
     }
 
-    .pushable .front {
-        padding: 12px 24px;
-        text-align: center;
+    .button-container .btn {
+        width: 100%;
     }
 }

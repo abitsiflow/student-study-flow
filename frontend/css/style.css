@@ -1,42 +1,78 @@
 /* ==========================================================================
-   style.css — design tokens, reset, base styles, shared components
-   Sections:
-     1. Design tokens
-     2. Reset
-     3. Base
-     4. Cards
-     5. 3D "pushable" button
+   style.css — StudentFlow Design System Tokens, Base & Shared Components
    ========================================================================== */
 
-
-/* ---------- 1. Design tokens (change colors / sizes here, once) ---------- */
 :root {
     /* Typography */
-    --font-main: "Londrina Solid", system-ui, sans-serif;
+    --font-main: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
 
-    /* Colors */
-    --color-text:           #2a1a21;
-    --color-surface:        #ffffff;
-    --color-mint:           #a8e6cf;
-    --color-sky:            #a0d8f1;
-    --color-primary:        hsl(345 100% 47%);
-    --color-primary-dark:   hsl(340 100% 32%);
-    --color-primary-darker: hsl(340 100% 16%);
-    --color-primary-tint:   hsl(345 100% 96%);
+    /* Palette — Light */
+    --bg-canvas:            #f7f8fc;
+    --bg-surface:           #ffffff;
+    --bg-surface-subtle:    #f8f9fd;
+    --bg-surface-hover:     #f1f3fa;
+    --bg-dark-panel:        #202344;
 
-    /* Shape */
-    --radius-card:   28px;
-    --radius-button: 12px;
-    --shadow-card:   0 6px 0 hsl(340 100% 16% / 0.15);
+    --text-primary:         #202344;
+    --text-secondary:       #4f546d;
+    --text-muted:           #5e637d;
+    --text-on-dark:         #ffffff;
+    --text-on-dark-muted:   #d3d7ef;
 
-    /* Spacing */
-    --space-card: 28px;
-    --space-gap:  24px;
-    --max-width:  1100px;
+    --color-primary:        #6d5ce8;
+    --color-primary-hover:  #5645c2;
+    --color-primary-tint:   #f0efff;
+    --color-primary-border: #dcd8ff;
+    --color-primary-contrast: #ffffff;
+
+    --border-default:       #e4e7f2;
+    --border-strong:        #cfd4e6;
+
+    /* Semantic Status */
+    --status-success:       #15803d;
+    --status-success-bg:    #dcfce7;
+    --status-warning:       #b45309;
+    --status-warning-bg:    #fef3c7;
+    --status-danger:        #b91c1c;
+    --status-danger-bg:     #fee2e2;
+
+    /* Layout & Shape */
+    --max-width:            1140px;
+    --radius-sm:            8px;
+    --radius-md:            12px;
+    --radius-lg:            16px;
+    --radius-xl:            24px;
+    --radius-pill:          999px;
+
+    /* Spacing Scale */
+    --space-1:              4px;
+    --space-2:              8px;
+    --space-3:              12px;
+    --space-4:              16px;
+    --space-5:              20px;
+    --space-6:              24px;
+    --space-8:              32px;
+    --space-10:             40px;
+
+    /* Elevation */
+    --shadow-sm:            0 1px 2px rgb(32 35 68 / 5%);
+    --shadow-card:          0 12px 32px rgb(32 35 68 / 6%);
+    --shadow-card-hover:    0 18px 40px rgb(32 35 68 / 10%);
+    --shadow-primary:       0 8px 18px rgb(86 69 194 / 22%);
+    --shadow-focus:         0 0 0 4px rgb(109 92 232 / 16%);
+
+    /* Legacy token aliases kept for backwards compatibility */
+    --color-text:           var(--text-primary);
+    --color-surface:        var(--bg-surface);
+    --color-primary-dark:   var(--color-primary-hover);
+    --color-primary-darker: var(--bg-dark-panel);
+    --radius-card:          var(--radius-xl);
+    --radius-button:        var(--radius-md);
+    --space-card:           var(--space-6);
+    --space-gap:            var(--space-6);
 }
 
-
-/* ---------- 2. Reset ---------- */
+/* ---------- Reset ---------- */
 *,
 *::before,
 *::after {
@@ -44,45 +80,59 @@
 }
 
 body,
-h1, h2, h3,
-p, ul {
+h1, h2, h3, h4,
+p, ul, ol, figure, blockquote {
     margin: 0;
 }
 
-ul {
+ul,
+ol {
     padding: 0;
     list-style: none;
 }
 
-img {
+img,
+svg {
     display: block;
     max-width: 100%;
+}
+
+img {
     height: auto;
 }
 
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
 
-/* ---------- 3. Base ---------- */
+/* ---------- Base ---------- */
 html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
     min-height: 100vh;
     font-family: var(--font-main);
     font-weight: 400;
-    font-size: 1.25rem;
-    line-height: 1.5;
-    color: var(--color-text);
-    background-color: var(--color-mint); /* fallback */
-    background-image: linear-gradient(to left, var(--color-mint), var(--color-sky));
-    background-attachment: fixed;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+    background-image:
+        radial-gradient(ellipse at 95% 4%, rgb(121 105 238 / 10%), transparent 34rem),
+        radial-gradient(ellipse at 0% 42%, rgb(66 194 169 / 8%), transparent 30rem);
 }
 
-h1,
-h2,
-h3 {
-    font-weight: 900;
-    line-height: 1.1;
+h1, h2, h3, h4 {
+    color: var(--text-primary);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
 }
 
 a {
@@ -90,191 +140,287 @@ a {
 }
 
 :focus-visible {
-    outline: 3px solid var(--color-primary-darker);
-    outline-offset: 4px;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
 }
 
+/* ---------- Accessibility Helpers ---------- */
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 2000;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    background: var(--bg-dark-panel);
+    color: var(--text-on-dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--shadow-card);
+    transition: top 140ms ease;
+}
 
-/* ---------- Page container: header, main and footer all share this width ---------- */
+.skip-link:focus {
+    top: 16px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Container ---------- */
 .container {
     width: min(100% - 48px, var(--max-width));
     margin-inline: auto;
 }
 
+/* ---------- Shared Surfaces & Typography ---------- */
+.eyebrow {
+    display: inline-block;
+    color: var(--color-primary-hover);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
 
-/* ---------- 4. Cards ---------- */
 .card {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
-    padding: var(--space-card);
-    text-align: left;
-    background-color: var(--color-surface);
-    border-radius: var(--radius-card);
+    padding: clamp(22px, 3vw, 32px);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-xl);
     box-shadow: var(--shadow-card);
 }
 
-/* Dark variant: the one bold block on the page */
 .card--dark {
-    color: #ffffff;
-    background-color: var(--color-primary-darker);
-    box-shadow: none;
+    color: var(--text-on-dark);
+    background: linear-gradient(115deg, #202344 0%, #2d3569 70%, #4b468d 100%);
+    border-color: transparent;
 }
 
-
-/* ---------- 5. 3D "pushable" button ---------- */
-.pushable {
-    /* Colors are variables so variants only change these four lines */
-    --front-bg:   var(--color-primary);
-    --front-text: #ffffff;
-    --edge-light: var(--color-primary-dark);
-    --edge-deep:  var(--color-primary-darker);
-
-    position: relative;
-    display: inline-block;
-    padding: 0;
-    border: none;
-    background: transparent;
-    font: inherit;
+/* ---------- Shared Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
     cursor: pointer;
-    text-decoration: none;          /* also used on <a> tags */
-    outline-offset: 4px;
-    transition: filter 250ms;
+    white-space: nowrap;
+    transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease,
+        box-shadow 160ms ease,
+        transform 160ms ease;
 }
 
-/* Light variant for secondary actions */
-.pushable--light {
-    --front-bg:   #ffffff;
-    --front-text: var(--color-primary-darker);
-    --edge-light: #c9b6bf;
-    --edge-deep:  #8f7883;
-}
-
-.pushable .shadow,
-.pushable .edge,
-.pushable .front {
-    border-radius: var(--radius-button);
-}
-
-.pushable .shadow,
-.pushable .edge {
-    position: absolute;
-    inset: 0;
-}
-
-.pushable .shadow {
-    background: hsl(0 0% 0% / 0.25);
-    transform: translateY(2px);
-    transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
-    will-change: transform;
-}
-
-.pushable .edge {
-    background: linear-gradient(
-        to left,
-        var(--edge-deep)  0%,
-        var(--edge-light) 8%,
-        var(--edge-light) 92%,
-        var(--edge-deep)  100%
-    );
-}
-
-.pushable .front {
-    position: relative;
-    display: block;
-    padding: 12px 42px;
-    font-size: 1.4rem;
-    font-weight: 400;
-    color: var(--front-text);
-    background: var(--front-bg);
-    transform: translateY(-4px);
-    transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);
-    will-change: transform;
-}
-
-/* Hover */
-.pushable:hover {
-    filter: brightness(110%);
-}
-
-.pushable:hover .front {
-    transform: translateY(-6px);
-    transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
-}
-
-.pushable:hover .shadow {
-    transform: translateY(4px);
-    transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);
-}
-
-/* Pressed */
-.pushable:active .front {
-    transform: translateY(-2px);
-    transition: transform 34ms;
-}
-
-.pushable:active .shadow {
+.btn:active:not(:disabled) {
     transform: translateY(1px);
-    transition: transform 34ms;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn--sm {
+    min-height: 38px;
+    padding: 7px 14px;
+    font-size: 0.875rem;
+}
+
+.btn--primary {
+    color: var(--color-primary-contrast);
+    background: linear-gradient(120deg, var(--color-primary), var(--color-primary-hover));
+    box-shadow: var(--shadow-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+    filter: brightness(1.06);
+    box-shadow: 0 12px 24px rgb(86 69 194 / 28%);
+    transform: translateY(-1px);
+}
+
+.btn--secondary {
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn--secondary:hover:not(:disabled) {
+    background-color: var(--bg-surface-hover);
+    border-color: var(--color-primary-border);
+}
+
+.btn--light {
+    color: var(--text-primary);
+    background-color: #ffffff;
+    border-color: rgb(255 255 255 / 45%);
+}
+
+.btn--light:hover:not(:disabled) {
+    background-color: #f3f4ff;
+    transform: translateY(-1px);
+}
+
+.btn--ghost {
+    color: var(--text-secondary);
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.btn--ghost:hover:not(:disabled) {
+    color: var(--text-primary);
+    background-color: var(--bg-surface-hover);
+}
+
+.btn--danger {
+    color: var(--status-danger);
+    background-color: var(--status-danger-bg);
+    border-color: transparent;
+}
+
+.btn--danger:hover:not(:disabled) {
+    filter: brightness(0.96);
 }
 
 .button-container {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 20px;
+    align-items: center;
+    gap: 12px;
     margin-top: 20px;
 }
 
-/* ---------- Student Flow section navigation ---------- */
+/* ---------- Status Badges ---------- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    background-color: var(--bg-surface-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-default);
+}
+
+.badge--primary {
+    background-color: var(--color-primary-tint);
+    color: var(--color-primary-hover);
+    border-color: var(--color-primary-border);
+}
+
+.badge--success {
+    background-color: var(--status-success-bg);
+    color: var(--status-success);
+    border-color: transparent;
+}
+
+.badge--warning {
+    background-color: var(--status-warning-bg);
+    color: var(--status-warning);
+    border-color: transparent;
+}
+
+.badge--danger {
+    background-color: var(--status-danger-bg);
+    color: var(--status-danger);
+    border-color: transparent;
+}
+
+/* ---------- Shared Section Navigation ---------- */
 .section-nav ol {
     display: grid;
-    gap: 8px;
+    gap: 6px;
 }
 
 .section-nav__link {
-    display: inline-flex;
+    display: flex;
+    width: 100%;
     min-height: 44px;
     align-items: center;
-    gap: 10px;
-    padding: 8px 12px;
-    border-radius: 12px;
-    color: inherit;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    font-weight: 600;
     text-decoration: none;
     transition: background-color 160ms ease, color 160ms ease;
 }
 
-.section-nav__link:hover,
+.section-nav__link:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-surface-hover);
+}
+
 .section-nav__link[aria-current="page"] {
-    color: #5142b8;
-    background-color: #f0efff;
+    color: var(--color-primary-hover);
+    background-color: var(--color-primary-tint);
 }
 
 .section-nav__icon {
     display: block;
-    width: 21px;
-    height: 21px;
-    flex: 0 0 21px;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    color: currentColor;
 }
 
-html[data-theme="dark"] .section-nav__link:hover,
-html[data-theme="dark"] .section-nav__link[aria-current="page"] {
-    color: #e4e0ff;
-    background-color: #3a3562;
+.section-nav__badge {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    background-color: var(--bg-surface-subtle);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-default);
 }
 
-html[data-theme="dark"] .section-nav__icon {
-    filter: brightness(1.4);
+.section-nav__link[aria-current="page"] .section-nav__badge {
+    background-color: var(--bg-surface);
+    color: var(--color-primary-hover);
+    border-color: var(--color-primary-border);
 }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
 
-    .pushable,
-    .pushable .front,
-    .pushable .shadow,
+    .skip-link,
+    .btn,
     .section-nav__link {
         transition: none;
+    }
+
+    .btn:hover:not(:disabled),
+    .btn:active:not(:disabled) {
+        transform: none;
     }
 }

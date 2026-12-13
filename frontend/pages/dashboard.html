@@ -3,59 +3,239 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Flow - Dashboard</title>
+    <title>StudentFlow — Dashboard</title>
     <script src="../js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../assets/logos/studentflow-mark.svg">
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <script src="../js/services/api.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
 </head>
 <body>
-    <aside>
-        <nav id="navbar-dashboard" class="section-nav" aria-label="Main navigation">
-            <ol>
-                <li class="londrina-solid-regular"><a class="section-nav__link" href="dashboard.html" aria-current="page"><img class="section-nav__icon" src="../assets/icons/dashboard.svg" alt="" aria-hidden="true">Dashboard</a></li>
-                <li class="londrina-solid-regular"><a class="section-nav__link" href="subjects.html"><img class="section-nav__icon" src="../assets/icons/subjects.svg" alt="" aria-hidden="true">Subjects</a></li>
-                <li class="londrina-solid-regular"><a class="section-nav__link" href="tasks.html"><img class="section-nav__icon" src="../assets/icons/tasks.svg" alt="" aria-hidden="true">Tasks</a></li>
-            </ol>
-            <button class="londrina-solid-regular">Logout</button>
-        </nav>        
-    </aside>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <main>
-        <header>
-            <h1 class="londrina-solid-regular">Welcome, Student!</h1>
-        </header>
+    <div class="app-shell">
+        <div class="sidebar-backdrop" data-sidebar-backdrop aria-hidden="true"></div>
 
-        <section>
-            <article>
-                <h3 class="londrina-solid-regular">Recent Activity</h3>
-                <p class="londrina-solid-thin">0</p>
-            </article>
-        </section>
+        <aside id="app-sidebar" class="app-sidebar" aria-label="Workspace navigation">
+            <div class="sidebar-brand">
+                <a class="sidebar-brand__link" href="../landing-page.html">
+                    <img class="sidebar-brand__mark" src="../assets/logos/studentflow-mark.svg" alt="" width="34" height="34">
+                    <span>StudentFlow</span>
+                </a>
+                <button type="button" class="sidebar-close" data-sidebar-close aria-label="Close navigation menu">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
 
-          <section>
-            <article>
-                <h3 class="londrina-solid-regular">Pending Tasks</h3>
-                <p class="londrina-solid-thin">0</p>
-            </article>
-        </section>
+            <nav id="navbar-dashboard" class="section-nav sidebar-nav" aria-label="Main navigation">
+                <p class="sidebar-section-label">Workspace</p>
+                <ol>
+                    <li>
+                        <a class="section-nav__link" href="dashboard.html" aria-current="page">
+                            <svg class="section-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3.25" y="3.25" width="7.4" height="7.4" rx="1.7"/>
+                                <rect x="13.35" y="3.25" width="7.4" height="4.25" rx="1.5"/>
+                                <rect x="13.35" y="10.5" width="7.4" height="10.25" rx="1.7"/>
+                                <rect x="3.25" y="13.35" width="7.4" height="7.4" rx="1.7"/>
+                            </svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="section-nav__link" href="subjects.html">
+                            <svg class="section-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3.5 5.2c3.1-.95 5.95-.22 8.5 2.05v12.1c-2.55-2.27-5.4-3-8.5-2.05z"/>
+                                <path d="M20.5 5.2c-3.1-.95-5.95-.22-8.5 2.05v12.1c2.55-2.27 5.4-3 8.5-2.05z"/>
+                                <path d="M6.2 8.7c1.5-.18 2.8.12 4 1"/>
+                                <path d="M17.8 8.7c-1.5-.18-2.8.12-4 1"/>
+                            </svg>
+                            <span>Subjects</span>
+                            <span class="section-nav__badge" data-nav-subjects-count>0</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="section-nav__link" href="tasks.html">
+                            <svg class="section-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="5" y="4.5" width="14" height="17" rx="2"/>
+                                <path d="M9 4.5v-1a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 3.5v1"/>
+                                <path d="m8.25 11.5 1.35 1.35 2.2-2.5M14.5 12h2.25"/>
+                                <path d="m8.25 17 1.35 1.35 2.2-2.5M14.5 17.5h2.25"/>
+                            </svg>
+                            <span>Tasks</span>
+                            <span class="section-nav__badge" data-nav-tasks-count>0</span>
+                        </a>
+                    </li>
+                </ol>
+            </nav>
 
-        <section>
-            <article>
-                <h3 class="londrina-solid-regular">Completed Tasks</h3>
-                <p class="londrina-solid-thin">0</p>
-            </article>
-        </section>
+            <div class="sidebar-footer">
+                <div class="user-pill">
+                    <span class="user-pill__avatar" data-user-initials aria-hidden="true">S</span>
+                    <div class="user-pill__meta">
+                        <span class="user-pill__name" data-user-name>Student</span>
+                        <span class="user-pill__role" data-user-email>student@university.edu</span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn--ghost sidebar-logout" data-logout>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                        <polyline points="16 17 21 12 16 7"/>
+                        <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
+                    <span>Log out</span>
+                </button>
+            </div>
+        </aside>
 
-        <section>
-            <article>
-                <h3 class="londrina-solid-regular">Total Tasks</h3>
-                <p class="londrina-solid-thin">0</p>
-            </article>
-        </section>
+        <div class="app-workspace">
+            <header class="app-topbar">
+                <div class="app-topbar__left">
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        data-menu-toggle
+                        aria-label="Open navigation menu"
+                        aria-expanded="false"
+                        aria-controls="app-sidebar"
+                    >
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <span class="app-topbar__crumb">StudentFlow / <strong>Dashboard</strong></span>
+                </div>
+                <div data-theme-slot></div>
+            </header>
 
-        <footer class="londrina-solid-regular">&copy; 2026 Student Flow. All rights reserved.</footer>
-    </main>
+            <main id="main-content" class="app-main">
+                <header class="page-header">
+                    <div class="page-header__copy">
+                        <h1>Welcome back, <span data-user-name>Student</span></h1>
+                        <p class="page-header__subtitle">Here is your coursework snapshot and upcoming deadlines.</p>
+                    </div>
+                    <div class="page-header__actions">
+                        <a class="btn btn--secondary" href="subjects.html">Manage subjects</a>
+                        <button type="button" class="btn btn--primary" data-open-quick-task>+ New task</button>
+                    </div>
+                </header>
 
+                <section class="kpi-grid" aria-label="Semester metrics">
+                    <article class="kpi-card">
+                        <div class="kpi-card__top">
+                            <h2>Active Subjects</h2>
+                            <span class="kpi-card__dot" aria-hidden="true"></span>
+                        </div>
+                        <p class="kpi-card__value" data-kpi-subjects>0</p>
+                        <p class="kpi-card__hint">Enrolled this semester</p>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-card__top">
+                            <h2>Pending Tasks</h2>
+                            <span class="kpi-card__dot kpi-card__dot--neutral" aria-hidden="true"></span>
+                        </div>
+                        <p class="kpi-card__value" data-kpi-pending>0</p>
+                        <p class="kpi-card__hint">Open assignments &amp; readings</p>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-card__top">
+                            <h2>Due Within 7 Days</h2>
+                            <span class="kpi-card__dot kpi-card__dot--warning" aria-hidden="true"></span>
+                        </div>
+                        <p class="kpi-card__value" data-kpi-due-soon>0</p>
+                        <p class="kpi-card__hint">Needs attention soon</p>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-card__top">
+                            <h2>Completed Tasks</h2>
+                            <span class="kpi-card__dot kpi-card__dot--success" aria-hidden="true"></span>
+                        </div>
+                        <p class="kpi-card__value" data-kpi-completed>0</p>
+                        <p class="kpi-card__hint">Finished this term</p>
+                    </article>
+                </section>
+
+                <div class="dashboard-grid">
+                    <section class="panel" aria-labelledby="upcoming-heading">
+                        <div class="panel__header">
+                            <h2 id="upcoming-heading">Upcoming Deadlines</h2>
+                            <a class="panel__link" href="tasks.html">View all tasks</a>
+                        </div>
+                        <div class="panel__body" data-upcoming-list></div>
+                    </section>
+
+                    <div class="dashboard-stack">
+                        <section class="panel" aria-labelledby="subjects-progress-heading">
+                            <div class="panel__header">
+                                <h2 id="subjects-progress-heading">Subject Progress</h2>
+                                <a class="panel__link" href="subjects.html">All subjects</a>
+                            </div>
+                            <div class="panel__body" data-subject-progress></div>
+                        </section>
+
+                        <section class="panel" aria-labelledby="activity-heading">
+                            <div class="panel__header">
+                                <h2 id="activity-heading">Recent Activity</h2>
+                            </div>
+                            <div class="panel__body" data-activity-list></div>
+                        </section>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="app-footer">
+                <span>&copy; 2026 StudentFlow. All rights reserved.</span>
+                <span>Semester Workspace</span>
+            </footer>
+        </div>
+    </div>
+
+    <dialog id="quick-task-modal" class="app-modal" aria-labelledby="quick-task-modal-title">
+        <div class="modal-header">
+            <h2 id="quick-task-modal-title">New task</h2>
+            <button type="button" class="modal-close" data-close-modal aria-label="Close modal">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <form id="quick-task-form" class="modal-form">
+            <div class="form-field">
+                <label for="quick-task-title">Task title</label>
+                <input id="quick-task-title" name="title" type="text" placeholder="E.g. Calculus Problem Set 5" required>
+            </div>
+            <div class="modal-form__grid">
+                <div class="form-field">
+                    <label for="quick-task-subject">Subject</label>
+                    <select id="quick-task-subject" name="subjectId"></select>
+                </div>
+                <div class="form-field">
+                    <label for="quick-task-priority">Priority</label>
+                    <select id="quick-task-priority" name="priority">
+                        <option value="high">High</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-field">
+                <label for="quick-task-due">Due date</label>
+                <input id="quick-task-due" name="dueDate" type="date">
+            </div>
+            <div class="form-field">
+                <label for="quick-task-notes">Notes (optional)</label>
+                <textarea id="quick-task-notes" name="notes" placeholder="Reading pages, submission link, or rubric notes"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn--secondary" data-close-modal>Cancel</button>
+                <button type="submit" class="btn btn--primary">Save task</button>
+            </div>
+        </form>
+    </dialog>
 </body>
 </html>

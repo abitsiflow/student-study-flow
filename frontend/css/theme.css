@@ -1,28 +1,47 @@
-/* ---------- Shared theme control ---------- */
+/* ==========================================================================
+   theme.css — Theme Toggle Control & Dark Mode Token Overrides
+   ========================================================================== */
+
 .theme-toggle {
-    position: fixed;
-    z-index: 1000;
-    top: 18px;
-    right: 18px;
     display: inline-flex;
-    min-height: 44px;
+    min-height: 40px;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    padding: 9px 14px;
-    color: #252943;
-    border: 1px solid #e3e6f0;
-    border-radius: 999px;
+    gap: 8px;
+    padding: 8px 14px;
+    color: var(--text-primary);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+        color 160ms ease,
+        background-color 160ms ease,
+        border-color 160ms ease,
+        box-shadow 160ms ease,
+        transform 160ms ease;
+}
+
+.theme-toggle--floating {
+    position: fixed;
+    z-index: 1000;
+    top: 16px;
+    right: 16px;
+    min-height: 44px;
     background: rgb(255 255 255 / 92%);
     box-shadow: 0 8px 22px rgb(38 43 78 / 12%);
     backdrop-filter: blur(14px);
-    cursor: pointer;
-    font: 600 0.84rem/1 Inter, "Segoe UI", system-ui, sans-serif;
-    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .theme-toggle:hover {
-    box-shadow: 0 11px 26px rgb(38 43 78 / 17%);
+    background-color: var(--bg-surface-hover);
+    border-color: var(--border-strong);
     transform: translateY(-1px);
 }
 
@@ -32,10 +51,10 @@
 
 .theme-toggle__icon {
     display: grid;
-    width: 19px;
+    width: 18px;
     aspect-ratio: 1;
     place-items: center;
-    color: #6554d7;
+    color: var(--color-primary);
 }
 
 .theme-toggle__icon svg {
@@ -59,246 +78,79 @@ html.theme-transition *,
 html.theme-transition *::before,
 html.theme-transition *::after {
     transition-property: color, background-color, border-color, box-shadow, fill, stroke !important;
-    transition-duration: 360ms !important;
+    transition-duration: 300ms !important;
     transition-timing-function: ease !important;
 }
 
-/* ---------- Dark color system ---------- */
+/* ---------- Dark Color System (Token-driven) ---------- */
 html[data-theme="dark"] {
     color-scheme: dark;
-    --color-text: #edf0f8;
-    --color-surface: #20243a;
-    --color-mint: #151827;
-    --color-sky: #1d2339;
-    --color-primary: #8d81fa;
-    --color-primary-dark: #6d5ce8;
-    --color-primary-darker: #302d52;
-    --color-primary-tint: #2c2948;
-    --shadow-card: 0 14px 36px rgb(0 0 0 / 25%);
 
-    --theme-bg: #151827;
-    --theme-surface: #20243a;
-    --theme-surface-raised: #292e47;
-    --theme-text: #edf0f8;
-    --theme-muted: #b0b6c9;
-    --theme-faint: #8e96b1;
-    --theme-border: #3a4058;
-    --theme-purple: #a196ff;
-    --theme-purple-strong: #b6acff;
+    --bg-canvas:            #131624;
+    --bg-surface:           #1c2035;
+    --bg-surface-subtle:    #252a43;
+    --bg-surface-hover:     #2d3350;
+    --bg-dark-panel:        #171b30;
+
+    --text-primary:         #edf0f8;
+    --text-secondary:       #b8bfd4;
+    --text-muted:           #9ca4bf;
+    --text-on-dark:         #ffffff;
+    --text-on-dark-muted:   #d3d7ef;
+
+    --color-primary:        #8d81fa;
+    --color-primary-hover:  #a59bff;
+    --color-primary-tint:   #2d2a52;
+    --color-primary-border: #49437a;
+    --color-primary-contrast: #141528;
+
+    --border-default:       #323852;
+    --border-strong:        #474f70;
+
+    --status-success:       #4ade80;
+    --status-success-bg:    rgb(34 197 94 / 15%);
+    --status-warning:       #fbbf24;
+    --status-warning-bg:    rgb(245 158 11 / 16%);
+    --status-danger:        #fca5a5;
+    --status-danger-bg:     rgb(239 68 68 / 18%);
+
+    --shadow-sm:            0 1px 2px rgb(0 0 0 / 25%);
+    --shadow-card:          0 14px 36px rgb(0 0 0 / 28%);
+    --shadow-card-hover:    0 18px 44px rgb(0 0 0 / 36%);
+    --shadow-primary:       0 8px 20px rgb(109 92 232 / 26%);
+    --shadow-focus:         0 0 0 4px rgb(165 155 255 / 22%);
 }
 
 html[data-theme="dark"] body {
-    --color-text: #edf0f8;
-    --color-surface: #20243a;
-    --color-mint: #151827;
-    --color-sky: #1d2339;
-    --color-primary: #8d81fa;
-    --color-primary-dark: #6d5ce8;
-    --color-primary-darker: #302d52;
-    --color-primary-tint: #2c2948;
-
-    color: var(--theme-text);
-    background-color: var(--theme-bg);
+    background-color: var(--bg-canvas);
     background-image:
-        radial-gradient(ellipse at 95% 4%, rgb(121 105 238 / 13%), transparent 34rem),
+        radial-gradient(ellipse at 95% 4%, rgb(121 105 238 / 14%), transparent 34rem),
         radial-gradient(ellipse at 0% 48%, rgb(66 194 169 / 7%), transparent 30rem);
 }
 
-html[data-theme="dark"] :focus-visible {
-    outline-color: var(--theme-purple);
+html[data-theme="dark"] .btn--light {
+    color: #f1efff;
+    background-color: #343254;
+    border-color: #4f4b79;
 }
 
-html[data-theme="dark"] a {
-    color: var(--theme-purple-strong);
+html[data-theme="dark"] .btn--light:hover:not(:disabled) {
+    background-color: #3f3c66;
 }
 
-html[data-theme="dark"] a:hover {
-    color: #d0caff;
-}
-
-html[data-theme="dark"] article {
-    color: var(--theme-text);
-    border: 1px solid var(--theme-border);
-    border-radius: 20px;
-    background: var(--theme-surface);
-    box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
-}
-
-html[data-theme="dark"] aside {
-    color: var(--theme-text);
-    border-color: var(--theme-border);
-    background-color: var(--theme-surface);
-}
-
-html[data-theme="dark"] body:not(.auth-page) button:not(.theme-toggle):not(.pushable) {
-    color: var(--theme-text);
-    border: 1px solid var(--theme-border);
-    border-radius: 10px;
-    background: var(--theme-surface-raised);
-}
-
-html[data-theme="dark"] input,
-html[data-theme="dark"] select,
-html[data-theme="dark"] textarea {
-    color: var(--theme-text);
-    border-color: var(--theme-border);
-    background-color: var(--theme-surface-raised);
-}
-
-html[data-theme="dark"] input::placeholder,
-html[data-theme="dark"] textarea::placeholder {
-    color: var(--theme-faint);
-}
-
-html[data-theme="dark"] .theme-toggle {
-    color: #f0efff;
-    border-color: #3c4260;
-    background: rgb(32 36 58 / 94%);
-    box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
-}
-
-html[data-theme="dark"] .theme-toggle:hover {
-    border-color: #5b5686;
-    background: #292e47;
-    box-shadow: 0 12px 28px rgb(0 0 0 / 30%);
+html[data-theme="dark"] .theme-toggle--floating {
+    background: rgb(28 32 53 / 92%);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 30%);
 }
 
 html[data-theme="dark"] .theme-toggle__icon {
     color: #f2c96d;
 }
 
-/* ---------- Authentication pages ---------- */
-html[data-theme="dark"] body.auth-page {
-    --auth-ink: #edf0f8;
-    --auth-muted: #b0b6c9;
-    --auth-purple: #a196ff;
-    --auth-purple-dark: #b6acff;
-    --auth-navy: #f0f1fa;
-    --auth-border: #383e58;
-
-    color: var(--auth-ink);
-    background-color: var(--theme-bg);
-    background-image:
-        radial-gradient(ellipse at 95% 4%, rgb(121 105 238 / 15%), transparent 34rem),
-        radial-gradient(ellipse at 0% 58%, rgb(66 194 169 / 8%), transparent 30rem);
-}
-
-html[data-theme="dark"] .auth-card {
-    border-color: var(--auth-border);
-    background: rgb(31 36 56 / 96%);
-    box-shadow: 0 20px 55px rgb(0 0 0 / 28%);
-}
-
-html[data-theme="dark"] .form-field label {
-    color: #dfe2f0;
-}
-
-html[data-theme="dark"] .form-field input {
-    color: var(--auth-ink);
-    border-color: #404761;
-    background: #191e30;
-}
-
-html[data-theme="dark"] .form-field input:focus {
-    border-color: var(--auth-purple);
-    background: #1c2235;
-    box-shadow: 0 0 0 4px rgb(161 150 255 / 17%);
-}
-
-html[data-theme="dark"] .auth-switch,
-html[data-theme="dark"] .auth-heading > p:last-child,
-html[data-theme="dark"] .auth-footer {
-    color: var(--auth-muted);
-}
-
-html[data-theme="dark"] .auth-switch a {
-    color: var(--auth-purple-dark);
-}
-
-/* ---------- Landing page ---------- */
-html[data-theme="dark"] main .card {
-    color: var(--theme-text);
-    border-color: var(--theme-border);
-    background-color: rgb(32 36 58 / 94%);
-    box-shadow: 0 12px 34px rgb(0 0 0 / 20%);
-}
-
-html[data-theme="dark"] main .card:hover {
-    box-shadow: 0 18px 42px rgb(0 0 0 / 30%);
-}
-
-html[data-theme="dark"] main .card h2 {
-    color: #f0f1fa;
-}
-
-html[data-theme="dark"] main .card p,
-html[data-theme="dark"] .features li,
-html[data-theme="dark"] .feature-copy span {
-    color: var(--theme-muted);
-}
-
-html[data-theme="dark"] #welcome-card {
-    background: linear-gradient(140deg, #20243a 20%, #272b45 100%);
-}
-
-html[data-theme="dark"] #features-card::before,
-html[data-theme="dark"] #welcome-card::before {
-    color: var(--theme-purple-strong);
-}
-
-html[data-theme="dark"] .features li {
-    border-color: #363c55;
-    background: #272c43;
-}
-
-html[data-theme="dark"] .features li::before {
-    color: #d0caff;
-    background: #3a3562;
-}
-
-html[data-theme="dark"] .features strong {
-    color: #f0f1fa;
-}
-
-html[data-theme="dark"] #learn-more-card {
-    background: linear-gradient(145deg, #29273b, #30283d);
-}
-
-html[data-theme="dark"] #learn-more-card::before {
-    color: #edb989;
-}
-
-html[data-theme="dark"] #get-started-card {
-    border: 1px solid #3c4260;
-    background: linear-gradient(115deg, #222642 0%, #2d3561 70%, #443f78 100%);
-}
-
-html[data-theme="dark"] #get-started-card h2 {
-    color: #ffffff;
-}
-
-html[data-theme="dark"] #get-started-card p {
-    color: #d3d7ef;
-}
-
-html[data-theme="dark"] .pushable--light {
-    --front-bg: #363453;
-    --front-text: #f1efff;
-    --edge-light: #4d496d;
-    --edge-deep: #302d52;
-}
-
-html[data-theme="dark"] .site-footer {
-    color: var(--theme-faint);
-}
-
-@media (max-width: 480px) {
-    .theme-toggle {
-        top: 12px;
-        right: 12px;
-        min-height: 42px;
-        padding: 8px 12px;
-    }
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {

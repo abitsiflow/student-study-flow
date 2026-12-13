@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Flow - Landing Page</title>
+    <title>StudentFlow — Your semester, in flow</title>
     <script src="js/theme.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,92 +11,186 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="assets/logos/studentflow-mark.svg">
 
-    <!-- Load shared theme styles after the page styles. -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/landing-page.css">
-    <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+<body class="landing-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="hero container" aria-labelledby="hero-title">
-        <img class="hero_logo" src="assets/logos/studentflow-logo.svg" alt="StudentFlow">
-        <h1 id="hero-title">Your semester, in flow.</h1>
-        <p>Plan your assignments, track your deadlines, stay ahead of the semester.</p>
+    <header class="site-header container">
+        <a class="site-brand" href="landing-page.html" aria-label="StudentFlow home">
+            <img class="site-brand__mark" src="assets/logos/studentflow-mark.svg" alt="" width="36" height="36">
+            <span class="site-brand__name">StudentFlow</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+            <a href="#features-card">Features</a>
+            <a href="#learn-more-card">How it works</a>
+            <a href="pages/dashboard.html">Preview app</a>
+        </nav>
+
+        <div class="site-header__actions">
+            <div data-theme-slot></div>
+            <a class="btn btn--ghost btn--sm" href="login.html">Sign in</a>
+            <a class="btn btn--primary btn--sm" href="register.html">Get started</a>
+        </div>
     </header>
 
-    <main class="container">
-        <section id="welcome-card" class="card">
-            <h2>Welcome to Student Flow</h2>
-            <p>Student Flow is a web application designed to help students manage their academic tasks and stay organized. With Student Flow, you can easily track your assignments, deadlines, and progress throughout the semester.</p>
+    <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero__content">
+            <p class="hero__eyebrow">Student planning, simplified</p>
+            <h1 id="hero-title">Your semester, in flow.</h1>
+            <p class="hero__lead">Plan your assignments, organize coursework by subject, and stay ahead of every deadline from one calm workspace.</p>
+            <div class="button-container hero__actions">
+                <a class="btn btn--light" href="register.html">Create free account</a>
+                <a class="btn btn--hero-ghost" href="login.html">Sign in</a>
+            </div>
+        </div>
+
+        <aside class="hero__preview" aria-label="Sample semester overview">
+            <div class="preview-header">
+                <span class="preview-title">This week's flow</span>
+                <span class="preview-pill">3 due soon</span>
+            </div>
+            <ul class="preview-list">
+                <li class="preview-item">
+                    <span class="preview-dot preview-dot--indigo" aria-hidden="true"></span>
+                    <div class="preview-copy">
+                        <strong>Algorithms Problem Set 4</strong>
+                        <span>CS 201 &middot; Due Thu, 11:59 PM</span>
+                    </div>
+                    <span class="preview-tag preview-tag--high">High</span>
+                </li>
+                <li class="preview-item">
+                    <span class="preview-dot preview-dot--teal" aria-hidden="true"></span>
+                    <div class="preview-copy">
+                        <strong>Lab Report: Titration Analysis</strong>
+                        <span>CHEM 104 &middot; Due Fri, 5:00 PM</span>
+                    </div>
+                    <span class="preview-tag preview-tag--med">Medium</span>
+                </li>
+                <li class="preview-item preview-item--done">
+                    <span class="preview-dot preview-dot--done" aria-hidden="true"></span>
+                    <div class="preview-copy">
+                        <strong>Weekly Literature Reflection</strong>
+                        <span>ENG 112 &middot; Completed</span>
+                    </div>
+                    <span class="preview-tag preview-tag--done">Done</span>
+                </li>
+            </ul>
+        </aside>
+    </section>
+
+    <main id="main-content" class="container landing-grid">
+        <section id="welcome-card" class="card landing-card" aria-labelledby="welcome-title">
+            <p class="eyebrow">Make room to focus</p>
+            <h2 id="welcome-title">Built for real coursework, not clutter</h2>
+            <p>StudentFlow keeps every subject, assignment, and deadline in one predictable structure so you spend less time sorting notes and more time finishing what matters.</p>
         </section>
 
-        <section id="features-card" class="card">
-            <h2>Features</h2>
+        <section id="features-card" class="card landing-card" aria-labelledby="features-title">
+            <p class="eyebrow">A better study rhythm</p>
+            <h2 id="features-title">Features</h2>
             <p class="features-intro">A clear, dependable toolkit for managing coursework throughout the semester.</p>
             <ul class="features">
                 <li>
                     <div class="feature-copy">
                         <strong>Task management</strong>
-                        <span>Create, update, and organize coursework with due dates and priorities.</span>
+                        <span>Create, update, and prioritize assignments with clear due dates and status filters.</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="feature-copy">
+                        <strong>Subject organization</strong>
+                        <span>Group tasks under each enrolled course so workloads stay balanced across classes.</span>
                     </div>
                 </li>
                 <li>
                     <div class="feature-copy">
                         <strong>Progress tracking</strong>
-                        <span>Review completed and outstanding work across assignments and projects.</span>
+                        <span>See pending, upcoming, and completed coursework at a glance from your dashboard.</span>
                     </div>
                 </li>
                 <li>
                     <div class="feature-copy">
-                        <strong>Deadline reminders</strong>
-                        <span>Stay aware of upcoming due dates with timely notifications.</span>
-                    </div>
-                </li>
-                <li>
-                    <div class="feature-copy">
-                        <strong>Clear navigation</strong>
-                        <span>Access essential planning tools through a straightforward interface.</span>
+                        <strong>Light &amp; dark workspace</strong>
+                        <span>Switch seamlessly between daytime clarity and low-glare late-night study mode.</span>
                     </div>
                 </li>
             </ul>
         </section>
 
-        <section id="learn-more-card" class="card">
-            <h2>Learn More</h2>
-            <p>Discover how Student Flow can enhance your academic experience and help you achieve your goals.</p>
+        <section id="learn-more-card" class="card landing-card" aria-labelledby="learn-more-title">
+            <p class="eyebrow">Small steps, big wins</p>
+            <h2 id="learn-more-title">How StudentFlow works</h2>
+            <p>Go from scattered syllabi to a structured weekly plan in under two minutes.</p>
+
             <div class="button-container">
-                <button class="pushable" type="button">
-                    <span class="shadow"></span>
-                    <span class="edge"></span>
-                    <span class="front">Learn more</span>
+                <button
+                    class="btn btn--secondary"
+                    type="button"
+                    id="how-it-works-toggle"
+                    aria-expanded="false"
+                    aria-controls="how-it-works-steps"
+                >
+                    See 3-step workflow
                 </button>
+                <a class="btn btn--ghost" href="pages/dashboard.html">Explore live preview</a>
             </div>
+
+            <ol id="how-it-works-steps" class="workflow-steps" hidden>
+                <li>
+                    <strong>1. Add your subjects</strong>
+                    <span>Create cards for each class this semester with course codes and color markers.</span>
+                </li>
+                <li>
+                    <strong>2. Capture tasks &amp; due dates</strong>
+                    <span>Log readings, labs, and exams with priority levels so nothing sneaks up on you.</span>
+                </li>
+                <li>
+                    <strong>3. Check off progress daily</strong>
+                    <span>Work from your Dashboard's upcoming deadlines list and watch completion climb.</span>
+                </li>
+            </ol>
         </section>
 
-        <section id="get-started-card" class="card card--dark">
+        <section id="get-started-card" class="card card--dark landing-card" aria-labelledby="cta-title">
             <div class="cta-text">
-                <h2>Let's Get Started</h2>
-                <p>To get started with Student Flow, please register for an account or log in if you already have one.</p>
+                <h2 id="cta-title">Let's get started</h2>
+                <p>Create your account to organize this semester, or sign in to pick up where you left off.</p>
             </div>
             <div class="button-container">
-                <a href="register.html" class="pushable">
-                    <span class="shadow"></span>
-                    <span class="edge"></span>
-                    <span class="front">Register</span>
-                </a>
-                <a href="login.html" class="pushable pushable--light">
-                    <span class="shadow"></span>
-                    <span class="edge"></span>
-                    <span class="front">Login</span>
-                </a>
+                <a href="register.html" class="btn btn--primary">Register</a>
+                <a href="login.html" class="btn btn--light">Sign in</a>
             </div>
         </section>
     </main>
 
     <footer class="site-footer container">
-        <p>&copy; 2026 Student Flow. All rights reserved.</p>
+        <p>&copy; 2026 StudentFlow. All rights reserved.</p>
+        <nav class="site-footer__links" aria-label="Footer">
+            <a href="login.html">Sign in</a>
+            <a href="register.html">Register</a>
+            <a href="pages/dashboard.html">Dashboard</a>
+        </nav>
     </footer>
 
+    <script>
+        (() => {
+            const toggle = document.getElementById("how-it-works-toggle");
+            const steps = document.getElementById("how-it-works-steps");
+            if (!toggle || !steps) return;
+
+            toggle.addEventListener("click", () => {
+                const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+                const nextState = !isExpanded;
+                toggle.setAttribute("aria-expanded", String(nextState));
+                toggle.textContent = nextState ? "Hide workflow" : "See 3-step workflow";
+                steps.hidden = !nextState;
+            });
+        })();
+    </script>
 </body>
 </html>
