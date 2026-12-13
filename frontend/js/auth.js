@@ -136,46 +136,31 @@
         const derivedName = fullNameInput?.value.trim() || email.split("@")[0];
 
         try {
-            const endpoint = mode === "register"
-                ? "/backend/api/auth/register.php"
-                : "/backend/api/auth/login.php";
+            const password = form.querySelector('input[name="password"]').value;
 
-            const response = await fetch(endpoint, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(Object.fromEntries(new FormData(form)))
-            });
+            const { data, error } = mode === "register"
+                ? await window.sb.auth.signUp({
+                    email,
+                    password,
+                    options: { data: { full_name: derivedName } }
+                })
+                : await window.sb.auth.signInWithPassword({ email, password });
 
-            const contentType = response.headers.get("content-type") || "";
-            if (response.ok && contentType.includes("application/json")) {
-                const payload = await response.json();
-                if (payload?.success) {
-                    saveLocalUser({ name: payload.name || derivedName, email });
-                    window.location.href = "pages/dashboard.html";
-                    return;
-                }
-                throw new Error(payload?.message || "Authentication failed. Please try again.");
+            if (error) throw error;
+
+            if (mode === "register" && !data.session) {
+                setAlert("Check your email to confirm your account.", "success");
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalLabel;
+                return;
             }
-        } catch (err) {
-            if (err instanceof Error && err.message && !err.message.includes("fetch")) {
-                // Only surface explicit JSON error messages from an active PHP endpoint.
-            }
-        }
 
-        // Static preview fallback when PHP backend is not mounted
-        saveLocalUser({ name: derivedName, email });
-        setAlert(
-            mode === "register"
-                ? "Account ready! Opening your workspace..."
-                : "Signed in! Opening your workspace...",
-            "success"
-        );
-
-        window.setTimeout(() => {
+            saveLocalUser({ name: derivedName, email });
             window.location.href = "pages/dashboard.html";
-        }, 450);
-
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalLabel;
+        } catch (error) {
+            setAlert(error.message || "Could not sign in. Please try again.");
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalLabel;
+        }
     });
 })();

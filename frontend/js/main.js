@@ -124,9 +124,18 @@
         });
 
         document.querySelectorAll("[data-logout]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-                api?.clearUser();
-                window.location.href = "../login.html";
+            btn.addEventListener("click", async () => {
+                btn.disabled = true;
+                try {
+                    const { error } = await window.sb.auth.signOut();
+                    if (error) throw error;
+
+                    api?.clearUser();
+                    window.location.href = "../login.html";
+                } catch (error) {
+                    console.error("Sign out failed:", error);
+                    btn.disabled = false;
+                }
             });
         });
     });
