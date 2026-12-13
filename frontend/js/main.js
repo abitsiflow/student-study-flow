@@ -55,11 +55,11 @@
 
     const refreshNavCounts = () => {
         if (!api) return;
-        const subjectsCount = api.getSubjects().length;
+        const listsCount = api.getLists().length;
         const pendingTasksCount = api.getTasks().filter((task) => !task.completed).length;
 
-        document.querySelectorAll("[data-nav-subjects-count]").forEach((el) => {
-            el.textContent = String(subjectsCount);
+        document.querySelectorAll("[data-nav-lists-count]").forEach((el) => {
+            el.textContent = String(listsCount);
         });
         document.querySelectorAll("[data-nav-tasks-count]").forEach((el) => {
             el.textContent = String(pendingTasksCount);
@@ -74,7 +74,6 @@
     };
 
     document.addEventListener("DOMContentLoaded", () => {
-        // Populate user greeting and sidebar profile
         if (api) {
             const user = api.getUser();
             const displayName = user?.name?.trim() || "Student";
@@ -97,7 +96,6 @@
 
         refreshNavCounts();
 
-        // Mobile sidebar drawer controls
         const sidebar = document.getElementById("app-sidebar");
         const backdrop = document.querySelector("[data-sidebar-backdrop]");
         const openBtn = document.querySelector("[data-menu-toggle]");
@@ -125,7 +123,6 @@
             }
         });
 
-        // Logout action
         document.querySelectorAll("[data-logout]").forEach((btn) => {
             btn.addEventListener("click", () => {
                 api?.clearUser();

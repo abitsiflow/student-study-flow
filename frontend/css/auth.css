@@ -242,3 +242,51 @@
         transition: none;
     }
 }
+
+/* ---------- Password toggle: close / open eye ---------- */
+.password-toggle svg {
+    display: none; /* itago yung lumang icon */
+}
+
+.password-toggle::before,
+.password-toggle::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    border-radius: 50%;
+    transition: all 250ms ease;
+}
+
+/* nakapikit (default) */
+.password-toggle::before {
+    width: 20px;
+    height: 10px;
+    border: 2px solid transparent;
+    border-bottom-color: currentColor;
+}
+
+.password-toggle::after {
+    width: 5px;
+    height: 5px;
+    background: currentColor;
+    transform: scale(0);
+}
+
+/* nakadilat */
+.password-toggle[aria-pressed="true"]::before {
+    height: 14px;
+    border-color: currentColor;
+}
+
+.password-toggle[aria-pressed="true"]::after {
+    transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .password-toggle::before,
+    .password-toggle::after {
+        transition: none;
+    }
+}

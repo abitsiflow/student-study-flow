@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StudentFlow — Tasks</title>
+    <title>StudentFlow — My Tasks</title>
     <script src="../js/theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +35,7 @@
             </div>
 
             <nav id="navbar-tasks" class="section-nav sidebar-nav" aria-label="Main navigation">
-                <p class="sidebar-section-label">Workspace</p>
+                <p class="sidebar-section-label">Task Manager</p>
                 <ol>
                     <li>
                         <a class="section-nav__link" href="dashboard.html">
@@ -49,18 +49,6 @@
                         </a>
                     </li>
                     <li>
-                        <a class="section-nav__link" href="subjects.html">
-                            <svg class="section-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M3.5 5.2c3.1-.95 5.95-.22 8.5 2.05v12.1c-2.55-2.27-5.4-3-8.5-2.05z"/>
-                                <path d="M20.5 5.2c-3.1-.95-5.95-.22-8.5 2.05v12.1c2.55-2.27 5.4-3 8.5-2.05z"/>
-                                <path d="M6.2 8.7c1.5-.18 2.8.12 4 1"/>
-                                <path d="M17.8 8.7c-1.5-.18-2.8.12-4 1"/>
-                            </svg>
-                            <span>Subjects</span>
-                            <span class="section-nav__badge" data-nav-subjects-count>0</span>
-                        </a>
-                    </li>
-                    <li>
                         <a class="section-nav__link" href="tasks.html" aria-current="page">
                             <svg class="section-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <rect x="5" y="4.5" width="14" height="17" rx="2"/>
@@ -68,8 +56,17 @@
                                 <path d="m8.25 11.5 1.35 1.35 2.2-2.5M14.5 12h2.25"/>
                                 <path d="m8.25 17 1.35 1.35 2.2-2.5M14.5 17.5h2.25"/>
                             </svg>
-                            <span>Tasks</span>
+                            <span>My Tasks</span>
                             <span class="section-nav__badge" data-nav-tasks-count>0</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="section-nav__link" href="subjects.html">
+                            <svg class="section-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H10l2 2h5.5A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/>
+                            </svg>
+                            <span>Task Lists</span>
+                            <span class="section-nav__badge" data-nav-lists-count>0</span>
                         </a>
                     </li>
                 </ol>
@@ -107,7 +104,7 @@
                     >
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
-                    <span class="app-topbar__crumb">StudentFlow / <strong>Tasks</strong></span>
+                    <span class="app-topbar__crumb">StudentFlow / <strong>My Tasks</strong></span>
                 </div>
                 <div data-theme-slot></div>
             </header>
@@ -115,13 +112,39 @@
             <main id="main-content" class="app-main">
                 <header class="page-header">
                     <div class="page-header__copy">
-                        <h1>Tasks</h1>
-                        <p class="page-header__subtitle">Track assignments, readings, and exam prep sorted by deadline.</p>
+                        <h1>My Tasks</h1>
+                        <p class="page-header__subtitle">Add, filter, and check off your tasks sorted by upcoming due dates.</p>
                     </div>
                     <div class="page-header__actions">
-                        <button type="button" class="btn btn--primary" data-add-task>+ Add task</button>
+                        <button type="button" class="btn btn--primary" data-add-task>+ Detailed task</button>
                     </div>
                 </header>
+
+                <form class="quick-add-bar" data-quick-add-form aria-label="Quick add task">
+                    <label class="sr-only" for="quick-title">New task title</label>
+                    <input
+                        id="quick-title"
+                        name="title"
+                        type="text"
+                        placeholder="Quick add a task (e.g. Read chapter 4 before tomorrow)..."
+                        required
+                    >
+
+                    <label class="sr-only" for="quick-list">Task list</label>
+                    <select id="quick-list" name="listId"></select>
+
+                    <label class="sr-only" for="quick-due">Due date</label>
+                    <input id="quick-due" name="dueDate" type="date" aria-label="Due date">
+
+                    <label class="sr-only" for="quick-priority">Priority</label>
+                    <select id="quick-priority" name="priority" aria-label="Priority">
+                        <option value="high">High</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+
+                    <button type="submit" class="btn btn--primary btn--sm">Add task</button>
+                </form>
 
                 <div class="toolbar" role="search" aria-label="Filter tasks">
                     <div class="toolbar__search">
@@ -134,7 +157,7 @@
                             id="tasks-search"
                             class="toolbar__input"
                             type="search"
-                            placeholder="Search tasks, notes, or subject"
+                            placeholder="Search tasks, notes, or list"
                             data-tasks-search
                         >
                     </div>
@@ -146,9 +169,9 @@
                         <option value="completed">Completed</option>
                     </select>
 
-                    <label class="sr-only" for="tasks-subject">Subject filter</label>
-                    <select id="tasks-subject" class="toolbar__select" data-tasks-subject>
-                        <option value="all">All subjects</option>
+                    <label class="sr-only" for="tasks-list-filter">List filter</label>
+                    <select id="tasks-list-filter" class="toolbar__select" data-tasks-list-filter>
+                        <option value="all">All lists</option>
                     </select>
 
                     <label class="sr-only" for="tasks-priority">Priority filter</label>
@@ -161,13 +184,17 @@
                 </div>
 
                 <section class="panel" aria-label="Tasks list">
+                    <div class="panel__header tasks-summary">
+                        <span class="tasks-summary__counts" data-tasks-summary>0 tasks</span>
+                        <button type="button" class="btn btn--ghost btn--sm" data-clear-completed hidden>Clear completed</button>
+                    </div>
                     <div class="panel__body" data-tasks-container></div>
                 </section>
             </main>
 
             <footer class="app-footer">
                 <span>&copy; 2026 StudentFlow. All rights reserved.</span>
-                <span>Semester Workspace</span>
+                <span>Student Task Manager</span>
             </footer>
         </div>
     </div>
@@ -182,13 +209,13 @@
         <form id="task-form" class="modal-form">
             <input type="hidden" name="id">
             <div class="form-field">
-                <label for="task-title">Task title</label>
-                <input id="task-title" name="title" type="text" placeholder="E.g. Algorithms Problem Set 5" required>
+                <label for="task-title">Task name</label>
+                <input id="task-title" name="title" type="text" placeholder="E.g. Finish Problem Set 5" required>
             </div>
             <div class="modal-form__grid">
                 <div class="form-field">
-                    <label for="task-subject">Subject</label>
-                    <select id="task-subject" name="subjectId"></select>
+                    <label for="task-list">Task list</label>
+                    <select id="task-list" name="listId"></select>
                 </div>
                 <div class="form-field">
                     <label for="task-priority">Priority</label>
@@ -205,7 +232,7 @@
             </div>
             <div class="form-field">
                 <label for="task-notes">Notes (optional)</label>
-                <textarea id="task-notes" name="notes" placeholder="Chapters, rubric requirements, or links"></textarea>
+                <textarea id="task-notes" name="notes" placeholder="Checklist items, page numbers, or reminders"></textarea>
             </div>
             <div class="modal-actions">
                 <button type="button" class="btn btn--secondary" data-close-modal>Cancel</button>

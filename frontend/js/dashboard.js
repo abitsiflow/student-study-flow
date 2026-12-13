@@ -1,5 +1,5 @@
 /* ==========================================================================
-   dashboard.js — Dashboard KPIs, Upcoming Deadlines, & Subject Progress
+   dashboard.js — Dashboard KPIs, Upcoming Tasks, & List Breakdown
    ========================================================================== */
 
 (() => {
@@ -7,25 +7,27 @@
     const ui = window.StudentFlowUI;
     if (!api || !ui) return;
 
-    const kpiSubjects = document.querySelector("[data-kpi-subjects]");
+    const kpiLists = document.querySelector("[data-kpi-lists]");
     const kpiPending = document.querySelector("[data-kpi-pending]");
     const kpiDueSoon = document.querySelector("[data-kpi-due-soon]");
     const kpiCompleted = document.querySelector("[data-kpi-completed]");
+    const kpiRate = document.querySelector("[data-kpi-rate]");
     const upcomingList = document.querySelector("[data-upcoming-list]");
-    const subjectProgressList = document.querySelector("[data-subject-progress]");
+    const listProgressEl = document.querySelector("[data-list-progress]");
     const activityList = document.querySelector("[data-activity-list]");
 
     const quickTaskModal = document.getElementById("quick-task-modal");
     const quickTaskForm = document.getElementById("quick-task-form");
-    const quickSubjectSelect = document.getElementById("quick-task-subject");
+    const quickListSelect = document.getElementById("quick-task-list");
 
     const renderDashboard = () => {
-        const subjects = api.getSubjects();
+        const lists = api.getLists();
         const tasks = api.getTasks();
-        const subjectMap = new Map(subjects.map((s) => [s.id, s]));
+        const listMap = new Map(lists.map((l) => [l.id, l]));
 
         const pendingTasks = tasks.filter((t) => !t.completed);
         const completedTasks = tasks.filter((t) => t.completed);
+        const completionPct = tasks.length ? Math.round((completedTasks.length / tasks.length) * 100) : 0;
 
         const today = new Date();
         today.setHours(0, 0, 0, 0);
@@ -38,12 +40,12 @@
             return due <= nextWeek;
         });
 
-        if (kpiSubjects) kpiSubjects.textContent = String(subjects.length);
+        if (kpiLists) kpiLists.textContent = String(lists.length);
         if (kpiPending) kpiPending.textContent = String(pendingTasks.length);
         if (kpiDueSoon) kpiDueSoon.textContent = String(dueThisWeek.length);
         if (kpiCompleted) kpiCompleted.textContent = String(completedTasks.length);
+        if (kpiRate) kpiRate.textContent = `${completionPct}% completion rate`;
 
-        // Render Upcoming Deadlines
         if (upcomingList) {
             const sortedPending = [...pendingTasks]
                 .sort((a, b) => (a.dueDate || "9999-12-31").localeCompare(b.dueDate || "9999-12-31"))
@@ -53,14 +55,14 @@
                 upcomingList.innerHTML = `
                     <div class="empty-state">
                         <h3>You're all caught up</h3>
-                        <p>No pending tasks right now. Add an upcoming assignment to keep your week structured.</p>
-                        <a class="btn btn--secondary btn--sm" href="tasks.html">Open Tasks</a>
+                        <p>No pending tasks right now. Add a new task to plan what's next.</p>
+                        <a class="btn btn--secondary btn--sm" href="tasks.html">Open My Tasks</a>
                     </div>
                 `;
             } else {
                 upcomingList.innerHTML = `<ul class="task-list">${sortedPending
                     .map((task) => {
-                        const subj = subjectMap.get(task.subjectId);
+                        const list = listMap.get(task.listId);
                         const dueMeta = ui.formatDueMeta(task.dueDate, task.completed);
                         const prio = ui.priorityBadge(task.priority);
                         return `
@@ -71,7 +73,7 @@
                                 <div class="task-row__content">
                                     <span class="task-row__title">${ui.escapeHtml(task.title)}</span>
                                     <div class="task-row__meta">
-                                        ${subj ? `<span class="badge badge--primary">${ui.escapeHtml(subj.code)}</span>` : ""}
+                                        ${list ? `<span class="badge badge--primary">${ui.escapeHtml(list.tag || list.name)}</span>` : ""}
                                         <span class="${dueMeta.badgeClass}">${ui.escapeHtml(dueMeta.label)}</span>
                                         <span class="${prio.cls}">${ui.escapeHtml(prio.label)}</span>
                                     </div>
@@ -83,24 +85,23 @@
             }
         }
 
-        // Render Subject Progress
-        if (subjectProgressList) {
-            if (!subjects.length) {
-                subjectProgressList.innerHTML = `<p class="page-header__subtitle">No subjects added yet. <a class="panel__link" href="subjects.html">Add a subject</a>.</p>`;
+        if (listProgressEl) {
+            if (!lists.length) {
+                listProgressEl.innerHTML = `<p class="page-header__subtitle">No task lists yet. <a class="panel__link" href="subjects.html">Create a list</a>.</p>`;
             } else {
-                subjectProgressList.innerHTML = `<div class="subject-mini-list">${subjects
-                    .map((subj) => {
-                        const subjTasks = tasks.filter((t) => t.subjectId === subj.id);
-                        const done = subjTasks.filter((t) => t.completed).length;
-                        const pct = subjTasks.length ? Math.round((done / subjTasks.length) * 100) : 0;
+                listProgressEl.innerHTML = `<div class="subject-mini-list">${lists
+                    .map((list) => {
+                        const listTasks = tasks.filter((t) => t.listId === list.id);
+                        const done = listTasks.filter((t) => t.completed).length;
+                        const pct = listTasks.length ? Math.round((done / listTasks.length) * 100) : 0;
                         return `
                             <div class="subject-mini-item">
                                 <div class="subject-mini-item__head">
-                                    <span class="subject-mini-item__title">
-                                        <span class="subject-dot" style="background:${ui.escapeHtml(subj.color || "#6d5ce8")}"></span>
-                                        ${ui.escapeHtml(subj.code)} — ${ui.escapeHtml(subj.name)}
-                                    </span>
-                                    <span class="subject-mini-item__count">${done}/${subjTasks.length}</span>
+                                    <a class="subject-mini-item__title panel__link" href="tasks.html?list=${encodeURIComponent(list.id)}">
+                                        <span class="subject-dot" style="background:${ui.escapeHtml(list.color || "#6d5ce8")}"></span>
+                                        ${ui.escapeHtml(list.name)}
+                                    </a>
+                                    <span class="subject-mini-item__count">${done}/${listTasks.length}</span>
                                 </div>
                                 <div class="progress-track" aria-hidden="true">
                                     <div class="progress-fill" style="width:${pct}%"></div>
@@ -112,7 +113,6 @@
             }
         }
 
-        // Render Recent Activity
         if (activityList) {
             const recent = [...tasks]
                 .sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""))
@@ -145,15 +145,14 @@
         renderDashboard();
     });
 
-    // Quick Add Task Modal
     document.querySelectorAll("[data-open-quick-task]").forEach((btn) => {
         btn.addEventListener("click", () => {
-            if (!quickTaskModal || !quickSubjectSelect) return;
-            const subjects = api.getSubjects();
-            quickSubjectSelect.innerHTML =
-                `<option value="">General (no subject)</option>` +
-                subjects
-                    .map((s) => `<option value="${ui.escapeHtml(s.id)}">${ui.escapeHtml(s.code)} — ${ui.escapeHtml(s.name)}</option>`)
+            if (!quickTaskModal || !quickListSelect) return;
+            const lists = api.getLists();
+            quickListSelect.innerHTML =
+                `<option value="">Inbox (no list)</option>` +
+                lists
+                    .map((l) => `<option value="${ui.escapeHtml(l.id)}">${ui.escapeHtml(l.name)}</option>`)
                     .join("");
             quickTaskForm?.reset();
             quickTaskModal.showModal();
@@ -172,7 +171,7 @@
 
         api.saveTask({
             title,
-            subjectId: String(data.get("subjectId") || ""),
+            listId: String(data.get("listId") || ""),
             dueDate: String(data.get("dueDate") || ""),
             priority: String(data.get("priority") || "medium"),
             notes: String(data.get("notes") || "").trim()

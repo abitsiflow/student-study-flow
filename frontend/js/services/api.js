@@ -1,13 +1,13 @@
 /* ==========================================================================
-   services/api.js — StudentFlow State Store (LocalStorage + API-ready layer)
+   services/api.js — StudentFlow Task Manager Store (LocalStorage + API-ready)
    ========================================================================== */
 
 (() => {
     const KEYS = {
         user: "student-flow-user",
-        subjects: "student-flow-subjects",
+        lists: "student-flow-lists",
         tasks: "student-flow-tasks",
-        seeded: "student-flow-seeded"
+        seeded: "student-flow-seeded-v2"
     };
 
     const offsetDate = (daysFromToday) => {
@@ -16,69 +16,76 @@
         return date.toISOString().slice(0, 10);
     };
 
-    const DEFAULT_SUBJECTS = [
+    const DEFAULT_LISTS = [
         {
-            id: "subj-cs201",
-            code: "CS 201",
-            name: "Data Structures & Algorithms",
-            instructor: "Prof. Elena Vance",
+            id: "list-homework",
+            tag: "HOMEWORK",
+            name: "Assignments & Labs",
+            description: "Weekly problem sets, worksheets, and lab write-ups.",
             color: "#6d5ce8"
         },
         {
-            id: "subj-chem104",
-            code: "CHEM 104",
-            name: "General Chemistry Lab",
-            instructor: "Dr. Marcus Lin",
+            id: "list-exams",
+            tag: "EXAM PREP",
+            name: "Quizzes & Exams",
+            description: "Review guides, practice tests, and flashcards.",
             color: "#0d9488"
         },
         {
-            id: "subj-eng112",
-            code: "ENG 112",
-            name: "Academic Writing & Rhetoric",
-            instructor: "Prof. Claire Bennett",
+            id: "list-projects",
+            tag: "PROJECTS",
+            name: "Group Projects",
+            description: "Shared deliverables, slides, and research milestones.",
             color: "#d97706"
+        },
+        {
+            id: "list-reading",
+            tag: "STUDY",
+            name: "Readings & Notes",
+            description: "Chapter summaries and lecture review tasks.",
+            color: "#2563eb"
         }
     ];
 
     const DEFAULT_TASKS = [
         {
             id: "task-1",
-            title: "Algorithms Problem Set 4",
-            subjectId: "subj-cs201",
-            dueDate: offsetDate(2),
+            title: "Finish Problem Set 4 (Algorithms)",
+            listId: "list-homework",
+            dueDate: offsetDate(1),
             priority: "high",
             completed: false,
-            notes: "Complete graph traversal and shortest-path proofs.",
+            notes: "Double-check shortest-path proofs before uploading.",
             updatedAt: new Date().toISOString()
         },
         {
             id: "task-2",
-            title: "Lab Report: Titration Analysis",
-            subjectId: "subj-chem104",
-            dueDate: offsetDate(4),
+            title: "Review Biology Chapter 5–6 Flashcards",
+            listId: "list-exams",
+            dueDate: offsetDate(3),
             priority: "medium",
             completed: false,
-            notes: "Include error propagation calculations and molarity table.",
+            notes: "Focus on cellular respiration steps for Friday's quiz.",
             updatedAt: new Date().toISOString()
         },
         {
             id: "task-3",
-            title: "Midterm Reading Summary",
-            subjectId: "subj-eng112",
-            dueDate: offsetDate(6),
-            priority: "low",
+            title: "Outline Group Presentation Slides",
+            listId: "list-projects",
+            dueDate: offsetDate(5),
+            priority: "medium",
             completed: false,
-            notes: "Draft 500-word synthesis of chapters 3–5.",
+            notes: "Share draft outline with teammates by evening.",
             updatedAt: new Date().toISOString()
         },
         {
             id: "task-4",
-            title: "Weekly Literature Reflection",
-            subjectId: "subj-eng112",
+            title: "Summarize Ethics Reading (Pages 42–60)",
+            listId: "list-reading",
             dueDate: offsetDate(-1),
             priority: "low",
             completed: true,
-            notes: "Submitted via course portal.",
+            notes: "Key takeaways saved in study notebook.",
             updatedAt: new Date().toISOString()
         }
     ];
@@ -96,14 +103,14 @@
         try {
             window.localStorage.setItem(key, JSON.stringify(value));
         } catch {
-            // Ignore storage failures in restricted contexts.
+            // Ignore storage errors in restricted contexts.
         }
     };
 
     const ensureSeeded = () => {
         try {
             if (!window.localStorage.getItem(KEYS.seeded)) {
-                writeJson(KEYS.subjects, DEFAULT_SUBJECTS);
+                writeJson(KEYS.lists, DEFAULT_LISTS);
                 writeJson(KEYS.tasks, DEFAULT_TASKS);
                 window.localStorage.setItem(KEYS.seeded, "1");
             }
@@ -113,6 +120,11 @@
     };
 
     ensureSeeded();
+
+    const normalizeTask = (task) => ({
+        ...task,
+        listId: task.listId ?? task.subjectId ?? ""
+    });
 
     window.StudentFlowAPI = {
         getUser() {
@@ -127,55 +139,55 @@
             }
         },
 
-        getSubjects() {
-            return readJson(KEYS.subjects, []);
+        getLists() {
+            return readJson(KEYS.lists, []);
         },
 
-        saveSubject(subject) {
-            const subjects = this.getSubjects();
-            if (subject.id) {
-                const next = subjects.map((item) => (item.id === subject.id ? { ...item, ...subject } : item));
-                writeJson(KEYS.subjects, next);
+        saveList(list) {
+            const lists = this.getLists();
+            if (list.id) {
+                const next = lists.map((item) => (item.id === list.id ? { ...item, ...list } : item));
+                writeJson(KEYS.lists, next);
                 return next;
             }
             const created = {
-                ...subject,
-                id: `subj-${Date.now()}`
+                ...list,
+                id: `list-${Date.now()}`
             };
-            const next = [created, ...subjects];
-            writeJson(KEYS.subjects, next);
+            const next = [created, ...lists];
+            writeJson(KEYS.lists, next);
             return next;
         },
 
-        deleteSubject(subjectId) {
-            const subjects = this.getSubjects().filter((item) => item.id !== subjectId);
-            writeJson(KEYS.subjects, subjects);
+        deleteList(listId) {
+            const lists = this.getLists().filter((item) => item.id !== listId);
+            writeJson(KEYS.lists, lists);
 
-            // Detach deleted subject from existing tasks rather than silently destroying tasks
             const tasks = this.getTasks().map((task) =>
-                task.subjectId === subjectId ? { ...task, subjectId: "" } : task
+                task.listId === listId ? { ...task, listId: "" } : task
             );
             writeJson(KEYS.tasks, tasks);
-            return subjects;
+            return lists;
         },
 
         getTasks() {
-            return readJson(KEYS.tasks, []);
+            return readJson(KEYS.tasks, []).map(normalizeTask);
         },
 
         saveTask(task) {
             const tasks = this.getTasks();
             const now = new Date().toISOString();
-            if (task.id) {
+            const normalized = normalizeTask(task);
+            if (normalized.id) {
                 const next = tasks.map((item) =>
-                    item.id === task.id ? { ...item, ...task, updatedAt: now } : item
+                    item.id === normalized.id ? { ...item, ...normalized, updatedAt: now } : item
                 );
                 writeJson(KEYS.tasks, next);
                 return next;
             }
             const created = {
                 completed: false,
-                ...task,
+                ...normalized,
                 id: `task-${Date.now()}`,
                 updatedAt: now
             };
@@ -195,6 +207,12 @@
 
         deleteTask(taskId) {
             const next = this.getTasks().filter((task) => task.id !== taskId);
+            writeJson(KEYS.tasks, next);
+            return next;
+        },
+
+        clearCompletedTasks() {
+            const next = this.getTasks().filter((task) => !task.completed);
             writeJson(KEYS.tasks, next);
             return next;
         }

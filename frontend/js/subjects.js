@@ -1,5 +1,5 @@
 /* ==========================================================================
-   subjects.js — Subjects Page CRUD, Search Filter, & Progress Cards
+   subjects.js — Task Lists CRUD, Search Filter, & Completion Cards
    ========================================================================== */
 
 (() => {
@@ -7,42 +7,42 @@
     const ui = window.StudentFlowUI;
     if (!api || !ui) return;
 
-    const grid = document.querySelector("[data-subjects-grid]");
-    const searchInput = document.querySelector("[data-subjects-search]");
-    const modal = document.getElementById("subject-modal");
-    const form = document.getElementById("subject-form");
-    const modalTitle = document.getElementById("subject-modal-title");
+    const grid = document.querySelector("[data-lists-grid]");
+    const searchInput = document.querySelector("[data-lists-search]");
+    const modal = document.getElementById("list-modal");
+    const form = document.getElementById("list-form");
+    const modalTitle = document.getElementById("list-modal-title");
 
     let searchQuery = "";
 
-    const renderSubjects = () => {
+    const renderLists = () => {
         if (!grid) return;
-        const subjects = api.getSubjects();
+        const lists = api.getLists();
         const tasks = api.getTasks();
 
-        const filtered = subjects.filter((s) => {
+        const filtered = lists.filter((list) => {
             if (!searchQuery) return true;
             const q = searchQuery.toLowerCase();
             return (
-                s.code.toLowerCase().includes(q) ||
-                s.name.toLowerCase().includes(q) ||
-                (s.instructor || "").toLowerCase().includes(q)
+                (list.tag || "").toLowerCase().includes(q) ||
+                list.name.toLowerCase().includes(q) ||
+                (list.description || "").toLowerCase().includes(q)
             );
         });
 
         if (!filtered.length) {
             grid.innerHTML = `
                 <div class="empty-state" style="grid-column: 1 / -1;">
-                    <h3>${subjects.length ? "No matching subjects" : "No subjects yet"}</h3>
+                    <h3>${lists.length ? "No matching task lists" : "No task lists yet"}</h3>
                     <p>${
-                        subjects.length
-                            ? "Try clearing your search filter to see all enrolled subjects."
-                            : "Add your semester courses to organize assignments and track completion per class."
+                        lists.length
+                            ? "Try clearing your search filter to see all your lists."
+                            : "Create custom lists like Homework, Exam Prep, or Projects to group your tasks."
                     }</p>
                     ${
-                        subjects.length
+                        lists.length
                             ? ""
-                            : '<button type="button" class="btn btn--primary btn--sm" data-add-subject>Add your first subject</button>'
+                            : '<button type="button" class="btn btn--primary btn--sm" data-add-list>Create your first list</button>'
                     }
                 </div>
             `;
@@ -51,31 +51,31 @@
         }
 
         grid.innerHTML = filtered
-            .map((subj) => {
-                const subjTasks = tasks.filter((t) => t.subjectId === subj.id);
-                const done = subjTasks.filter((t) => t.completed).length;
-                const pending = subjTasks.length - done;
-                const pct = subjTasks.length ? Math.round((done / subjTasks.length) * 100) : 0;
+            .map((list) => {
+                const listTasks = tasks.filter((t) => t.listId === list.id);
+                const done = listTasks.filter((t) => t.completed).length;
+                const pending = listTasks.length - done;
+                const pct = listTasks.length ? Math.round((done / listTasks.length) * 100) : 0;
 
                 return `
                     <article class="subject-card">
                         <div class="subject-card__header">
                             <span class="subject-code">
-                                <span class="subject-dot" style="background:${ui.escapeHtml(subj.color || "#6d5ce8")}"></span>
-                                ${ui.escapeHtml(subj.code)}
+                                <span class="subject-dot" style="background:${ui.escapeHtml(list.color || "#6d5ce8")}"></span>
+                                ${ui.escapeHtml(list.tag || "LIST")}
                             </span>
-                            <span class="badge">${pending} pending</span>
+                            <span class="badge">${pending} open</span>
                         </div>
 
                         <div>
-                            <h2 class="subject-card__title">${ui.escapeHtml(subj.name)}</h2>
-                            <p class="subject-card__instructor">${ui.escapeHtml(subj.instructor || "Instructor not set")}</p>
+                            <h2 class="subject-card__title">${ui.escapeHtml(list.name)}</h2>
+                            <p class="subject-card__desc">${ui.escapeHtml(list.description || "Personal task list")}</p>
                         </div>
 
                         <div class="subject-progress">
                             <div class="subject-progress__labels">
-                                <span>Task progress</span>
-                                <span>${done}/${subjTasks.length} (${pct}%)</span>
+                                <span>Completion</span>
+                                <span>${done}/${listTasks.length} (${pct}%)</span>
                             </div>
                             <div class="progress-track" aria-hidden="true">
                                 <div class="progress-fill" style="width:${pct}%"></div>
@@ -83,8 +83,11 @@
                         </div>
 
                         <div class="subject-card__footer">
-                            <button type="button" class="btn btn--secondary btn--sm" data-edit-subject="${ui.escapeHtml(subj.id)}">Edit</button>
-                            <button type="button" class="btn btn--danger btn--sm" data-delete-subject="${ui.escapeHtml(subj.id)}">Remove</button>
+                            <a class="panel__link" href="tasks.html?list=${encodeURIComponent(list.id)}">View tasks &rarr;</a>
+                            <div class="task-row__actions">
+                                <button type="button" class="btn btn--secondary btn--sm" data-edit-list="${ui.escapeHtml(list.id)}">Edit</button>
+                                <button type="button" class="btn btn--danger btn--sm" data-delete-list="${ui.escapeHtml(list.id)}">Delete</button>
+                            </div>
                         </div>
                     </article>
                 `;
@@ -94,35 +97,35 @@
         ui.refreshNavCounts();
     };
 
-    const openSubjectModal = (subject = null) => {
+    const openListModal = (list = null) => {
         if (!modal || !form) return;
         form.reset();
-        form.elements.id.value = subject?.id || "";
-        form.elements.code.value = subject?.code || "";
-        form.elements.name.value = subject?.name || "";
-        form.elements.instructor.value = subject?.instructor || "";
-        form.elements.color.value = subject?.color || "#6d5ce8";
-        if (modalTitle) modalTitle.textContent = subject ? "Edit subject" : "Add subject";
+        form.elements.id.value = list?.id || "";
+        form.elements.tag.value = list?.tag || "";
+        form.elements.name.value = list?.name || "";
+        form.elements.description.value = list?.description || "";
+        form.elements.color.value = list?.color || "#6d5ce8";
+        if (modalTitle) modalTitle.textContent = list ? "Edit task list" : "Create task list";
         modal.showModal();
     };
 
     document.addEventListener("click", (event) => {
-        if (event.target.closest("[data-add-subject]")) {
-            openSubjectModal(null);
+        if (event.target.closest("[data-add-list]")) {
+            openListModal(null);
             return;
         }
-        const editBtn = event.target.closest("[data-edit-subject]");
+        const editBtn = event.target.closest("[data-edit-list]");
         if (editBtn) {
-            const id = editBtn.getAttribute("data-edit-subject");
-            const subj = api.getSubjects().find((item) => item.id === id);
-            if (subj) openSubjectModal(subj);
+            const id = editBtn.getAttribute("data-edit-list");
+            const list = api.getLists().find((item) => item.id === id);
+            if (list) openListModal(list);
             return;
         }
-        const delBtn = event.target.closest("[data-delete-subject]");
+        const delBtn = event.target.closest("[data-delete-list]");
         if (delBtn) {
-            const id = delBtn.getAttribute("data-delete-subject");
-            api.deleteSubject(id);
-            renderSubjects();
+            const id = delBtn.getAttribute("data-delete-list");
+            api.deleteList(id);
+            renderLists();
         }
     });
 
@@ -133,25 +136,25 @@
     form?.addEventListener("submit", (event) => {
         event.preventDefault();
         const data = new FormData(form);
-        const code = String(data.get("code") || "").trim();
+        const tag = String(data.get("tag") || "").trim();
         const name = String(data.get("name") || "").trim();
-        if (!code || !name) return;
+        if (!tag || !name) return;
 
-        api.saveSubject({
+        api.saveList({
             id: String(data.get("id") || "") || undefined,
-            code,
+            tag,
             name,
-            instructor: String(data.get("instructor") || "").trim(),
+            description: String(data.get("description") || "").trim(),
             color: String(data.get("color") || "#6d5ce8")
         });
         modal.close();
-        renderSubjects();
+        renderLists();
     });
 
     searchInput?.addEventListener("input", (event) => {
         searchQuery = event.target.value.trim();
-        renderSubjects();
+        renderLists();
     });
 
-    renderSubjects();
+    renderLists();
 })();
