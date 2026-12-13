@@ -83,6 +83,16 @@
     box-shadow: 0 0 0 42px rgb(255 255 255 / 3%), 0 0 0 88px rgb(255 255 255 / 2%);
     content: "";
     pointer-events: none;
+    animation: hero-orb-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes hero-orb-drift {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(-28px, 24px, 0) scale(1.07);
+    }
 }
 
 .hero__content {
@@ -499,6 +509,10 @@ html[data-theme="dark"] #learn-more-card {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .hero::before {
+        animation: none;
+    }
+
     .landing-card {
         transition: none;
     }

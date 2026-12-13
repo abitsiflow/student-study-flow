@@ -7,7 +7,6 @@
     min-height: 100vh;
     flex-direction: column;
     color: var(--text-primary);
-    background-color: var(--bg-canvas);
 }
 
 .auth-layout {

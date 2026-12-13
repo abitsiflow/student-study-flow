@@ -113,19 +113,70 @@ textarea {
 html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    background-color: var(--bg-canvas);
 }
 
 body {
+    position: relative;
     min-height: 100vh;
     font-family: var(--font-main);
     font-weight: 400;
     font-size: 1rem;
     line-height: 1.6;
     color: var(--text-primary);
-    background-color: var(--bg-canvas);
-    background-image:
-        radial-gradient(ellipse at 95% 4%, rgb(121 105 238 / 10%), transparent 34rem),
-        radial-gradient(ellipse at 0% 42%, rgb(66 194 169 / 8%), transparent 30rem);
+    background-color: transparent;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+}
+
+body::before {
+    top: -18vh;
+    right: -12vw;
+    width: clamp(360px, 54vw, 760px);
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 42% 42%, rgb(109 92 232 / 18%), rgb(109 92 232 / 0%) 68%);
+    animation: ambient-drift-a 18s ease-in-out infinite alternate;
+}
+
+body::after {
+    bottom: -20vh;
+    left: -14vw;
+    width: clamp(320px, 50vw, 700px);
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 55% 55%, rgb(45 212 191 / 14%), rgb(45 212 191 / 0%) 68%);
+    animation: ambient-drift-b 22s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift-a {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(-6vw, 7vh, 0) scale(1.08);
+    }
+    100% {
+        transform: translate3d(3vw, 14vh, 0) scale(0.96);
+    }
+}
+
+@keyframes ambient-drift-b {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(7vw, -8vh, 0) scale(1.1);
+    }
+    100% {
+        transform: translate3d(2vw, -16vh, 0) scale(0.95);
+    }
 }
 
 h1, h2, h3, h4 {
@@ -412,6 +463,11 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+
+    body::before,
+    body::after {
+        animation: none;
+    }
 
     .skip-link,
     .btn,

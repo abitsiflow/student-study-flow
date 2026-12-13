@@ -121,11 +121,16 @@ html[data-theme="dark"] {
     --shadow-focus:         0 0 0 4px rgb(165 155 255 / 22%);
 }
 
-html[data-theme="dark"] body {
+html[data-theme="dark"] {
     background-color: var(--bg-canvas);
-    background-image:
-        radial-gradient(ellipse at 95% 4%, rgb(121 105 238 / 14%), transparent 34rem),
-        radial-gradient(ellipse at 0% 48%, rgb(66 194 169 / 7%), transparent 30rem);
+}
+
+html[data-theme="dark"] body::before {
+    background: radial-gradient(circle at 42% 42%, rgb(141 129 250 / 20%), rgb(141 129 250 / 0%) 68%);
+}
+
+html[data-theme="dark"] body::after {
+    background: radial-gradient(circle at 55% 55%, rgb(45 212 191 / 12%), rgb(45 212 191 / 0%) 68%);
 }
 
 html[data-theme="dark"] .btn--light {
