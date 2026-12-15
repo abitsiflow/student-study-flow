@@ -50,8 +50,8 @@
 
 .sidebar-close {
     display: none;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     align-items: center;
     justify-content: center;
@@ -173,8 +173,8 @@
 
 .menu-toggle {
     display: none;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     align-items: center;
     justify-content: center;
@@ -364,6 +364,7 @@
 .toolbar__search {
     position: relative;
     flex: 1 1 240px;
+    min-width: 0;
 }
 
 .toolbar__search-icon {
@@ -490,8 +491,8 @@
 
 .task-check {
     display: inline-flex;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     align-items: center;
     justify-content: center;
     cursor: pointer;
@@ -515,14 +516,13 @@
     font-size: 0.95rem;
     font-weight: 600;
     line-height: 1.35;
+    overflow-wrap: anywhere;
 }
 
 .task-row__notes {
     color: var(--text-secondary);
     font-size: 0.84rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
 }
 
 .task-row__meta {
@@ -541,7 +541,7 @@
 /* ---------- Subjects Grid & Progress ---------- */
 .subjects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 18px;
 }
 
@@ -588,11 +588,13 @@
     font-size: 1.12rem;
     font-weight: 700;
     line-height: 1.25;
+    overflow-wrap: anywhere;
 }
 
 .subject-card__desc {
     color: var(--text-secondary);
     font-size: 0.86rem;
+    overflow-wrap: anywhere;
 }
 
 .subject-progress {
@@ -735,8 +737,12 @@
 /* ---------- Native Dialog Modal ---------- */
 dialog.app-modal {
     width: min(100% - 24px, 480px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
     margin: auto;
     padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border: 1px solid var(--border-default);
     border-radius: var(--radius-xl);
     background-color: var(--bg-surface);
@@ -764,8 +770,8 @@ dialog.app-modal::backdrop {
 
 .modal-close {
     display: inline-flex;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     align-items: center;
     justify-content: center;
     border: 1px solid var(--border-default);
@@ -867,6 +873,17 @@ dialog.app-modal::backdrop {
     }
 }
 
+@media (max-width: 960px) {
+    .quick-add-bar {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .quick-add-bar input[name="title"],
+    .quick-add-bar button[type="submit"] {
+        grid-column: 1 / -1;
+    }
+}
+
 @media (max-width: 560px) {
     .kpi-grid {
         grid-template-columns: 1fr;
@@ -887,21 +904,16 @@ dialog.app-modal::backdrop {
 
     .toolbar__select {
         width: 100%;
+        min-width: 0;
+        flex-basis: 100%;
+    }
+
+    .toolbar__search {
+        flex-basis: 100%;
     }
 
     .quick-add-bar {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 960px) {
-    .quick-add-bar {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-
-    .quick-add-bar input[name="title"],
-    .quick-add-bar button[type="submit"] {
-        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

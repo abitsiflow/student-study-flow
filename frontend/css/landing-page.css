@@ -473,8 +473,27 @@ html[data-theme="dark"] #learn-more-card {
 
 /* ---------- Landing Responsive ---------- */
 @media (max-width: 900px) {
+    .site-header {
+        flex-wrap: wrap;
+        row-gap: 14px;
+    }
+
     .site-nav {
-        display: none;
+        display: flex;
+        order: 3;
+        flex: 1 0 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px clamp(12px, 3vw, 24px);
+        padding-top: 10px;
+        border-top: 1px solid var(--border-default);
+    }
+
+    .site-nav a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        padding-inline: 2px;
     }
 
     .hero {
@@ -499,7 +518,44 @@ html[data-theme="dark"] #learn-more-card {
 
 @media (max-width: 560px) {
     .site-header {
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px 10px;
+    }
+
+    .site-brand {
+        grid-column: 1;
+        gap: 8px;
+        font-size: 1rem;
+    }
+
+    .site-brand__mark {
+        width: 32px;
+        height: 32px;
+    }
+
+    .site-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        order: 0;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px 12px;
+    }
+
+    .site-nav a {
+        font-size: 0.84rem;
+    }
+
+    .site-header__actions {
+        grid-column: 2;
+        grid-row: 1;
+        gap: 8px;
+    }
+
+    .site-header__actions .btn--primary {
+        min-height: 44px;
+        padding-inline: 10px;
     }
 
     .site-header__actions .btn--ghost {
