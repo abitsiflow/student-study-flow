@@ -140,16 +140,45 @@
         ui.refreshNavCounts();
     };
 
+    const getLocalToday = () => {
+        const today = new Date();
+
+        return [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, "0"),
+            String(today.getDate()).padStart(2, "0")
+        ].join("-");
+    };
+
+    const validateDueDate = (dateInput) => {
+        if (!dateInput) return true;
+
+        const today = getLocalToday();
+
+        if (dateInput.value && dateInput.value < today) {
+            dateInput.setCustomValidity("Due date cannot be in the past.");
+            dateInput.reportValidity();
+            return false;
+        }
+
+        dateInput.setCustomValidity("");
+        return true;
+    };
+
     const openTaskModal = (task = null) => {
         if (!modal || !form) return;
         populateListSelects();
         form.reset();
+        
+        form.elements.dueDate.value = new Date().toISOString().split("T")[0]; // Preventing selecting past dates
+
         form.elements.id.value = task?.id || "";
         form.elements.title.value = task?.title || "";
         form.elements.listId.value = task?.listId || (listFilter?.value !== "all" ? listFilter.value : "");
         form.elements.dueDate.value = task?.dueDate || "";
         form.elements.priority.value = task?.priority || "medium";
         form.elements.notes.value = task?.notes || "";
+        form.elements.dueDate.min = getLocalToday(); // Preventing selecting past dates
         if (modalTitle) modalTitle.textContent = task ? "Edit task" : "Add task";
         modal.showModal();
     };
@@ -159,6 +188,30 @@
         const data = new FormData(quickAddForm);
         const title = String(data.get("title") || "").trim();
         if (!title) return;
+
+        const dueDateInput = quickAddForm.elements.dueDate;
+
+        if (!validateDueDate(dueDateInput)) return;
+
+        const dueDate = String(data.get("dueDate") || "");
+
+        const today = new Date();
+        const localToday = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, "0"),
+            String(today.getDate()).padStart(2, "0")
+        ].join("-");
+
+        if (dueDate && dueDate < localToday) {
+            quickAddForm.elements.dueDate.setCustomValidity(
+                "Due date cannot be in the past."
+            );
+            quickAddForm.elements.dueDate.reportValidity();
+            return;
+        }
+
+        quickAddForm.elements.dueDate.setCustomValidity("");
+
 
         api.saveTask({
             title,
@@ -214,6 +267,10 @@
         const data = new FormData(form);
         const title = String(data.get("title") || "").trim();
         if (!title) return;
+
+        const dueDateInput = form.elements.dueDate;
+
+        if (!validateDueDate(dueDateInput)) return;
 
         const existingId = String(data.get("id") || "");
         const existing = existingId ? api.getTasks().find((t) => t.id === existingId) : null;
