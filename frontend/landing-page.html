@@ -28,13 +28,16 @@
         <nav class="site-nav" aria-label="Primary">
             <a href="#features-card">Features</a>
             <a href="#learn-more-card">How it works</a>
-            <a href="pages/dashboard.html">Preview app</a>
+            <a href="pages/dashboard.html" data-guest-only hidden>Preview app</a>
+            <a href="pages/dashboard.html" data-user-only hidden>Dashboard</a>
         </nav>
 
         <div class="site-header__actions">
             <div data-theme-slot></div>
-            <a class="btn btn--ghost btn--sm" href="login.html">Sign in</a>
-            <a class="btn btn--primary btn--sm" href="register.html">Get started</a>
+            <a class="btn btn--ghost btn--sm" href="login.html" data-guest-only hidden>Log in</a>
+            <a class="btn btn--primary btn--sm" href="register.html" data-guest-only hidden>Sign up</a>
+            <a class="btn btn--primary btn--sm" href="pages/dashboard.html" data-user-only hidden>Dashboard</a>
+            <button class="btn btn--primary btn--sm" type="button" data-user-only data-logout hidden>Log out</button>
         </div>
     </header>
 
@@ -44,8 +47,10 @@
             <h1 id="hero-title">Your semester, in flow.</h1>
             <p class="hero__lead">Capture assignments, organize tasks into custom lists, and stay ahead of every deadline from one calm online task manager.</p>
             <div class="button-container hero__actions">
-                <a class="btn btn--light" href="register.html">Create free account</a>
-                <a class="btn btn--hero-ghost" href="login.html">Sign in</a>
+                <a class="btn btn--light" href="register.html" data-guest-only hidden>Sign up</a>
+                <a class="btn btn--hero-ghost" href="login.html" data-guest-only hidden>Log in</a>
+                <a class="btn btn--light" href="pages/dashboard.html" data-user-only hidden>Go to dashboard</a>
+                <button class="btn btn--light" type="button" data-user-only data-logout hidden>Log out</button>
             </div>
         </div>
 
@@ -158,12 +163,16 @@
 
         <section id="get-started-card" class="card card--dark landing-card" aria-labelledby="cta-title">
             <div class="cta-text">
-                <h2 id="cta-title">Let's get started</h2>
-                <p>Create your account to organize this semester, or sign in to pick up where you left off.</p>
+                <h2 id="cta-title" data-guest-only hidden>Let's get started</h2>
+                <p data-guest-only hidden>Create your account to organize this semester, or sign in to pick up where you left off.</p>
+                <h2 id="signed-in-cta-title" data-user-only hidden>Welcome back</h2>
+                <p data-user-only hidden>Pick up where you left off and keep your semester moving.</p>
             </div>
             <div class="button-container">
-                <a href="register.html" class="btn btn--primary">Register</a>
-                <a href="login.html" class="btn btn--light">Sign in</a>
+                <a href="register.html" class="btn btn--primary" data-guest-only hidden>Sign up</a>
+                <a href="login.html" class="btn btn--light" data-guest-only hidden>Log in</a>
+                <a href="pages/dashboard.html" class="btn btn--light" data-user-only hidden>Open dashboard</a>
+                <button class="btn btn--primary" type="button" data-user-only data-logout hidden>Log out</button>
             </div>
         </section>
     </main>
@@ -171,12 +180,16 @@
     <footer class="site-footer container">
         <p>&copy; 2026 StudentFlow. All rights reserved.</p>
         <nav class="site-footer__links" aria-label="Footer">
-            <a href="login.html">Sign in</a>
-            <a href="register.html">Register</a>
+            <a href="login.html" data-guest-only hidden>Log in</a>
+            <a href="register.html" data-guest-only hidden>Sign up</a>
+            <button class="site-footer__auth-button" type="button" data-user-only data-logout hidden>Log out</button>
             <a href="pages/dashboard.html">Dashboard</a>
         </nav>
     </footer>
 
-    <script src="js/landing-page.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="js/services/supabase.js"></script>
+    <script defer src="js/landing-page.js"></script>
+    <script defer src="js/landing-auth.js"></script>
 </body>
 </html>

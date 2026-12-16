@@ -2,6 +2,11 @@
    landing-page.css — Landing Page Layout, Header, Hero, & Sections
    ========================================================================== */
 
+/* Keep the HTML hidden state effective for elements with layout styles. */
+.landing-page [hidden] {
+    display: none !important;
+}
+
 /* ---------- Top Header ---------- */
 .site-header {
     display: flex;
@@ -459,13 +464,22 @@ html[data-theme="dark"] #learn-more-card {
     gap: 18px;
 }
 
-.site-footer__links a {
+.site-footer__links a,
+.site-footer__links button {
     color: var(--text-secondary);
     text-decoration: none;
     font-weight: 500;
 }
 
-.site-footer__links a:hover {
+.site-footer__links button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.site-footer__links a:hover,
+.site-footer__links button:hover {
     color: var(--text-primary);
     text-decoration: underline;
     text-underline-offset: 3px;
