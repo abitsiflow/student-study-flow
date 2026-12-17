@@ -2,7 +2,10 @@
    tasks.js — My Tasks CRUD, Quick-Add Bar, Multi-Filter, & Completion Toggles
    ========================================================================== */
 
-(() => {
+(async () => {
+    const user = await window.studentFlowAuth;
+    if (!user) return;
+    
     const api = window.StudentFlowAPI;
     const ui = window.StudentFlowUI;
     if (!api || !ui) return;

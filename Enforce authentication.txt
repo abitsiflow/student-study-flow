@@ -1,0 +1,34 @@
+Enforce authentication
+
+Verify a Supabase session on every dashboard, task, and subjects page.
+Redirect unauthenticated users to login.html.
+Do not treat the UI or local profile as authorization.
+Move task and list data to Supabase
+
+Replace browser localStorage CRUD with Supabase queries.
+Add user_id to every task and list row.
+Enable Row Level Security
+
+Enable RLS on all tables.
+Allow operations only when auth.uid() = user_id.
+Never expose or use a Supabase service_role key in frontend code.
+Keep authorization server-side
+
+Implement the PHP endpoints or remove unused placeholders.
+Validate every authenticated request and record ownership.
+Reject unsupported methods and malformed input.
+Improve deployment headers
+
+Add CSP, HSTS, X-Frame-Options, X-Content-Type-Options, and a referrer policy.
+Configure these in vercel.json.
+Pin external dependencies
+
+Use an exact reviewed Supabase library version or install it through a package manager.
+Add Subresource Integrity if using a CDN.
+Review authentication configuration
+
+Enable email verification.
+Configure password requirements and account recovery.
+Set Supabase site URLs and redirects strictly.
+Add rate-limit monitoring where available.
+The two highest-priority fixes are session enforcement and server-backed, user-owned data with RLS.

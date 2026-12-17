@@ -2,7 +2,10 @@
    services/api.js — StudentFlow Task Manager Store (LocalStorage + API-ready)
    ========================================================================== */
 
-(() => {
+(async () => {
+    const user = await window.studentFlowAuth;
+    if (!user) return;
+    
     const KEYS = {
         user: "student-flow-user",
         lists: "student-flow-lists",

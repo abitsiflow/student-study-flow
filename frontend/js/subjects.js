@@ -1,8 +1,10 @@
 /* ==========================================================================
    subjects.js — Task Lists CRUD, Search Filter, & Completion Cards
    ========================================================================== */
-
-(() => {
+(async () => {
+    const user = await window.studentFlowAuth;
+    if (!user) return;
+    
     const api = window.StudentFlowAPI;
     const ui = window.StudentFlowUI;
     if (!api || !ui) return;

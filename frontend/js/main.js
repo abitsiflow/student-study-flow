@@ -2,8 +2,9 @@
    main.js — Shared App Shell Logic (Drawer, User Profile, Badges, Utilities)
    ========================================================================== */
 
-(() => {
-    const api = window.StudentFlowAPI;
+(async () => {
+    const user = await window.studentFlowAuth;
+    if (!user) return;
 
     const escapeHtml = (value) =>
         String(value ?? "")
