@@ -16,6 +16,13 @@
     const quickAddForm = document.querySelector("[data-quick-add-form]");
     const quickListSelect = document.getElementById("quick-list");
 
+    try {
+        await api.initialize();
+    } catch (error) {
+        ui.showDataError(container, error);
+        return;
+    }
+
     const searchInput = document.querySelector("[data-tasks-search]");
     const statusFilter = document.querySelector("[data-tasks-status]");
     const listFilter = document.querySelector("[data-tasks-list-filter]");
@@ -186,7 +193,7 @@
         modal.showModal();
     };
 
-    quickAddForm?.addEventListener("submit", (event) => {
+    quickAddForm?.addEventListener("submit", async (event) => {
         event.preventDefault();
         const data = new FormData(quickAddForm);
         const title = String(data.get("title") || "").trim();
@@ -216,26 +223,34 @@
         quickAddForm.elements.dueDate.setCustomValidity("");
 
 
-        api.saveTask({
-            title,
-            listId: String(data.get("listId") || ""),
-            dueDate: String(data.get("dueDate") || ""),
-            priority: String(data.get("priority") || "medium"),
-            notes: ""
-        });
-        quickAddForm.reset();
-        if (listFilter && listFilter.value !== "all" && quickListSelect) {
-            quickListSelect.value = listFilter.value;
+        try {
+            await api.saveTask({
+                title,
+                listId: String(data.get("listId") || ""),
+                dueDate: String(data.get("dueDate") || ""),
+                priority: String(data.get("priority") || "medium"),
+                notes: ""
+            });
+            quickAddForm.reset();
+            if (listFilter && listFilter.value !== "all" && quickListSelect) {
+                quickListSelect.value = listFilter.value;
+            }
+            renderTasks();
+        } catch (error) {
+            ui.showDataError(container, error);
         }
-        renderTasks();
     });
 
-    clearCompletedBtn?.addEventListener("click", () => {
-        api.clearCompletedTasks();
-        renderTasks();
+    clearCompletedBtn?.addEventListener("click", async () => {
+        try {
+            await api.clearCompletedTasks();
+            renderTasks();
+        } catch (error) {
+            ui.showDataError(container, error);
+        }
     });
 
-    document.addEventListener("click", (event) => {
+    document.addEventListener("click", async (event) => {
         if (event.target.closest("[data-add-task]")) {
             openTaskModal(null);
             return;
@@ -249,23 +264,31 @@
         }
         const delBtn = event.target.closest("[data-delete-task]");
         if (delBtn) {
-            api.deleteTask(delBtn.getAttribute("data-delete-task"));
-            renderTasks();
+            try {
+                await api.deleteTask(delBtn.getAttribute("data-delete-task"));
+                renderTasks();
+            } catch (error) {
+                ui.showDataError(container, error);
+            }
         }
     });
 
-    container?.addEventListener("change", (event) => {
+    container?.addEventListener("change", async (event) => {
         const checkbox = event.target.closest("[data-toggle-task]");
         if (!checkbox) return;
-        api.toggleTask(checkbox.getAttribute("data-toggle-task"));
-        renderTasks();
+        try {
+            await api.toggleTask(checkbox.getAttribute("data-toggle-task"));
+            renderTasks();
+        } catch (error) {
+            ui.showDataError(container, error);
+        }
     });
 
     modal?.querySelectorAll("[data-close-modal]").forEach((btn) => {
         btn.addEventListener("click", () => modal.close());
     });
 
-    form?.addEventListener("submit", (event) => {
+    form?.addEventListener("submit", async (event) => {
         event.preventDefault();
         const data = new FormData(form);
         const title = String(data.get("title") || "").trim();
@@ -278,17 +301,21 @@
         const existingId = String(data.get("id") || "");
         const existing = existingId ? api.getTasks().find((t) => t.id === existingId) : null;
 
-        api.saveTask({
-            id: existingId || undefined,
-            title,
-            listId: String(data.get("listId") || ""),
-            dueDate: String(data.get("dueDate") || ""),
-            priority: String(data.get("priority") || "medium"),
-            notes: String(data.get("notes") || "").trim(),
-            completed: existing ? existing.completed : false
-        });
-        modal.close();
-        renderTasks();
+        try {
+            await api.saveTask({
+                id: existingId || undefined,
+                title,
+                listId: String(data.get("listId") || ""),
+                dueDate: String(data.get("dueDate") || ""),
+                priority: String(data.get("priority") || "medium"),
+                notes: String(data.get("notes") || "").trim(),
+                completed: existing ? existing.completed : false
+            });
+            modal.close();
+            renderTasks();
+        } catch (error) {
+            ui.showDataError(container, error);
+        }
     });
 
     [searchInput, statusFilter, listFilter, priorityFilter].forEach((control) => {
@@ -305,6 +332,8 @@
         listFilter.value = requestedList;
         if (quickListSelect) quickListSelect.value = requestedList;
     }
+
+    window.addEventListener("studentflow:data-refresh", renderTasks);
 
     renderTasks();
 })();

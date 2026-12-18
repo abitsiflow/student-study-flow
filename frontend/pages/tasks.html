@@ -15,10 +15,10 @@
     <link rel="stylesheet" href="../css/responsive.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="../js/services/supabase.js" defer></script>
+    <script src="../js/auth-guard.js" defer></script>
     <script src="../js/services/api.js" defer></script>
     <script src="../js/main.js" defer></script>
     <script src="../js/tasks.js" defer></script>
-    <script src="../js/auth-guard.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -72,6 +72,14 @@
                             <span class="section-nav__badge" data-nav-lists-count>0</span>
                         </a>
                     </li>
+                    <li>
+                        <a class="section-nav__link" href="profile.html">
+                            <svg class="section-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            <span>Profile</span>
+                        </a>
+                    </li>
                 </ol>
             </nav>
 
@@ -109,7 +117,10 @@
                     </button>
                     <span class="app-topbar__crumb">StudentFlow / <strong>My Tasks</strong></span>
                 </div>
-                <div data-theme-slot></div>
+                <div class="app-topbar__right">
+                    <span class="app-topbar__user" data-user-name>Student</span>
+                    <div data-theme-slot></div>
+                </div>
             </header>
 
             <main id="main-content" class="app-main">

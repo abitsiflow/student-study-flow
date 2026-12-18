@@ -335,7 +335,6 @@
     gap: 10px;
     width: 100%;
     margin-top: 16px;
-    counter-reset: feature;
 }
 
 .features li {
@@ -347,20 +346,26 @@
     border: 1px solid var(--border-default);
     border-radius: var(--radius-lg);
     background: var(--bg-surface-subtle);
-    counter-increment: feature;
 }
 
-.features li::before {
+.features li > .feature-icon {
     display: grid;
     width: 38px;
-    aspect-ratio: 1;
+    height: 38px;
     place-items: center;
-    color: var(--color-primary-hover);
     border-radius: var(--radius-md);
     background: var(--color-primary-tint);
-    content: "0" counter(feature);
-    font-size: 0.78rem;
-    font-weight: 800;
+}
+
+.feature-icon img {
+    display: block;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+html[data-theme="dark"] .feature-icon img {
+    filter: brightness(1.55);
 }
 
 .feature-copy {

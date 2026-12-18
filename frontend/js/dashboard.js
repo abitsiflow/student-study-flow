@@ -23,6 +23,16 @@
     const quickTaskForm = document.getElementById("quick-task-form");
     const quickListSelect = document.getElementById("quick-task-list");
 
+    try {
+        await api.initialize();
+    } catch (error) {
+        ui.showDataError(
+            document.querySelector("[data-upcoming-list]") || document.querySelector("[data-list-progress]"),
+            error
+        );
+        return;
+    }
+
     const renderDashboard = () => {
         const lists = api.getLists();
         const tasks = api.getTasks();
@@ -141,11 +151,15 @@
         ui.refreshNavCounts();
     };
 
-    upcomingList?.addEventListener("change", (event) => {
+    upcomingList?.addEventListener("change", async (event) => {
         const input = event.target.closest("[data-toggle-task]");
         if (!input) return;
-        api.toggleTask(input.getAttribute("data-toggle-task"));
-        renderDashboard();
+        try {
+            await api.toggleTask(input.getAttribute("data-toggle-task"));
+            renderDashboard();
+        } catch (error) {
+            ui.showDataError(upcomingList, error);
+        }
     });
 
     document.querySelectorAll("[data-open-quick-task]").forEach((btn) => {
@@ -166,22 +180,28 @@
         btn.addEventListener("click", () => quickTaskModal.close());
     });
 
-    quickTaskForm?.addEventListener("submit", (event) => {
+    quickTaskForm?.addEventListener("submit", async (event) => {
         event.preventDefault();
         const data = new FormData(quickTaskForm);
         const title = String(data.get("title") || "").trim();
         if (!title) return;
 
-        api.saveTask({
-            title,
-            listId: String(data.get("listId") || ""),
-            dueDate: String(data.get("dueDate") || ""),
-            priority: String(data.get("priority") || "medium"),
-            notes: String(data.get("notes") || "").trim()
-        });
-        quickTaskModal.close();
-        renderDashboard();
+        try {
+            await api.saveTask({
+                title,
+                listId: String(data.get("listId") || ""),
+                dueDate: String(data.get("dueDate") || ""),
+                priority: String(data.get("priority") || "medium"),
+                notes: String(data.get("notes") || "").trim()
+            });
+            quickTaskModal.close();
+            renderDashboard();
+        } catch (error) {
+            ui.showDataError(upcomingList, error);
+        }
     });
+
+    window.addEventListener("studentflow:data-refresh", renderDashboard);
 
     renderDashboard();
 })();

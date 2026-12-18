@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8fc">
+    <title>StudentFlow — Profile</title>
+    <script src="../js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../assets/logos/studentflow-mark.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/profile.css">
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="../js/services/supabase.js" defer></script>
+    <script src="../js/auth-guard.js" defer></script>
+    <script src="../js/services/api.js" defer></script>
+    <script src="../js/main.js" defer></script>
+    <script src="../js/profile.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="app-shell">
+        <div class="sidebar-backdrop" data-sidebar-backdrop aria-hidden="true"></div>
+
+        <aside id="app-sidebar" class="app-sidebar" aria-label="Workspace navigation">
+            <div class="sidebar-brand">
+                <a class="sidebar-brand__link" href="../landing-page.html">
+                    <img class="sidebar-brand__mark" src="../assets/logos/studentflow-mark.svg" alt="" width="34" height="34">
+                    <span>StudentFlow</span>
+                </a>
+                <button type="button" class="sidebar-close" data-sidebar-close aria-label="Close navigation menu">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <nav class="section-nav sidebar-nav" aria-label="Main navigation">
+                <p class="sidebar-section-label">Task Manager</p>
+                <ol>
+                    <li>
+                        <a class="section-nav__link" href="dashboard.html">
+                            <svg class="section-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.25" y="3.25" width="7.4" height="7.4" rx="1.7"/><rect x="13.35" y="3.25" width="7.4" height="4.25" rx="1.5"/><rect x="13.35" y="10.5" width="7.4" height="10.25" rx="1.7"/><rect x="3.25" y="13.35" width="7.4" height="7.4" rx="1.7"/></svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="section-nav__link" href="tasks.html">
+                            <svg class="section-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5v-1a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 3.5v1"/><path d="m8.25 11.5 1.35 1.35 2.2-2.5M14.5 12h2.25"/><path d="m8.25 17 1.35 1.35 2.2-2.5M14.5 17.5h2.25"/></svg>
+                            <span>My Tasks</span>
+                            <span class="section-nav__badge" data-nav-tasks-count>0</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="section-nav__link" href="subjects.html">
+                            <svg class="section-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H10l2 2h5.5A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/></svg>
+                            <span>Task Lists</span>
+                            <span class="section-nav__badge" data-nav-lists-count>0</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="section-nav__link" href="profile.html" aria-current="page">
+                            <svg class="section-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                </ol>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-pill">
+                    <span class="user-pill__avatar" data-user-initials aria-hidden="true">S</span>
+                    <div class="user-pill__meta">
+                        <span class="user-pill__name" data-user-name>Student</span>
+                        <span class="user-pill__role" data-user-email>student@university.edu</span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn--ghost sidebar-logout" data-logout>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Log out</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="app-workspace">
+            <header class="app-topbar">
+                <div class="app-topbar__left">
+                    <button type="button" class="menu-toggle" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false" aria-controls="app-sidebar">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <span class="app-topbar__crumb">StudentFlow / <strong>Profile</strong></span>
+                </div>
+                <div class="app-topbar__right">
+                    <span class="app-topbar__user" data-user-name>Student</span>
+                    <div data-theme-slot></div>
+                </div>
+            </header>
+
+            <main id="main-content" class="app-main profile-main">
+                <header class="page-header">
+                    <div class="page-header__copy">
+                        <p class="profile-eyebrow">Your account</p>
+                        <h1>Profile settings</h1>
+                        <p class="page-header__subtitle">Manage the name shown throughout your StudentFlow workspace.</p>
+                    </div>
+                </header>
+
+                <div class="profile-layout">
+                    <section class="profile-card" aria-labelledby="profile-card-title">
+                        <div class="profile-card__intro">
+                            <span class="profile-avatar" data-user-initials aria-hidden="true">S</span>
+                            <div>
+                                <p class="profile-eyebrow">Personal details</p>
+                                <h2 id="profile-card-title">Your profile</h2>
+                                <p class="profile-card__description">Keep your account details up to date.</p>
+                            </div>
+                        </div>
+
+                        <form id="profile-form" class="profile-form" novalidate>
+                            <div class="profile-field">
+                                <label for="profile-full-name">Full name</label>
+                                <input
+                                    id="profile-full-name"
+                                    name="full_name"
+                                    type="text"
+                                    autocomplete="name"
+                                    placeholder="Enter your full name"
+                                    minlength="2"
+                                    maxlength="100"
+                                    aria-describedby="profile-name-hint"
+                                    required
+                                    disabled
+                                >
+                                <p class="profile-field__hint" id="profile-name-hint">This name appears in your dashboard and account menu.</p>
+                            </div>
+
+                            <div class="profile-field">
+                                <label for="profile-email">Email address</label>
+                                <input
+                                    id="profile-email"
+                                    name="email"
+                                    type="email"
+                                    autocomplete="email"
+                                    aria-describedby="profile-email-hint"
+                                    readonly
+                                    disabled
+                                >
+                                <p class="profile-field__hint" id="profile-email-hint">Your sign-in email is managed by your account provider.</p>
+                            </div>
+
+                            <p class="profile-form__message" data-profile-message role="status" aria-live="polite">Loading your profile…</p>
+
+                            <div class="profile-form__actions">
+                                <button class="btn btn--primary" type="submit" data-profile-save disabled>Save changes</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <aside class="profile-note" aria-labelledby="profile-note-title">
+                        <span class="profile-note__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                        </span>
+                        <h2 id="profile-note-title">One name, everywhere</h2>
+                        <p>Your full name is saved to your StudentFlow profile and shown in the header and sidebar across your workspace.</p>
+                        <div class="profile-note__rule"></div>
+                        <p class="profile-note__small">Your email address stays read-only here to keep it aligned with the account you use to sign in.</p>
+                    </aside>
+                </div>
+            </main>
+
+            <footer class="app-footer">
+                <span>&copy; 2026 StudentFlow. All rights reserved.</span>
+                <span>Student Task Manager</span>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

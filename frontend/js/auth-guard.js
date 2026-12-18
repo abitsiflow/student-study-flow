@@ -1,5 +1,4 @@
 async function requireAuth() {
-
   const loginUrl = "../login.html";
   const redirectToLogin = () => window.location.replace(loginUrl);
   const client = window.sb;
@@ -10,20 +9,16 @@ async function requireAuth() {
   }
 
   try {
-    const {
-      data: { session },
-      error: sessionError
-    } = await client.auth.getSession();
+    const { data: sessionData, error: sessionError } = await client.auth.getSession();
+    const session = sessionData?.session;
 
     if (sessionError || !session) {
       redirectToLogin();
       return null;
     }
 
-    const {
-      data: { user },
-      error: userError
-    } = await client.auth.getUser();
+    const { data: userData, error: userError } = await client.auth.getUser();
+    const user = userData?.user;
 
     if (userError || !user) {
       redirectToLogin();
@@ -35,6 +30,6 @@ async function requireAuth() {
     redirectToLogin();
     return null;
   }
+}
 
 window.studentFlowAuth = requireAuth();
-}

@@ -1,223 +1,304 @@
 /* ==========================================================================
-   services/api.js — StudentFlow Task Manager Store (LocalStorage + API-ready)
+   services/api.js — Authenticated Supabase data access
    ========================================================================== */
 
 (async () => {
-    const user = await window.studentFlowAuth;
-    if (!user) return;
-    
-    const KEYS = {
-        user: "student-flow-user",
-        lists: "student-flow-lists",
-        tasks: "student-flow-tasks",
-        seeded: "student-flow-seeded-v2"
+    const initialUser = await window.studentFlowAuth;
+    if (!initialUser) return;
+
+    const LIST_COLUMNS = "id, tag, name, description, color, created_at, updated_at";
+    const TASK_COLUMNS = "id, subject_id, title, due_date, priority, completed, notes, created_at, updated_at";
+
+    let lists = [];
+    let tasks = [];
+    let loadedUserId = null;
+    let initializationPromise = null;
+    let initializingUserId = null;
+
+    const requireCurrentUser = async () => {
+        const { data, error } = await window.sb.auth.getUser();
+        if (error || !data?.user) {
+            const authError = new Error("Your authentication session is no longer valid.");
+            authError.name = "AuthSessionError";
+            throw authError;
+        }
+        return data.user;
     };
 
-    const offsetDate = (daysFromToday) => {
-        const date = new Date();
-        date.setDate(date.getDate() + daysFromToday);
-        return date.toISOString().slice(0, 10);
-    };
-
-    const DEFAULT_LISTS = [
-        {
-            id: "list-homework",
-            tag: "HOMEWORK",
-            name: "Assignments & Labs",
-            description: "Weekly problem sets, worksheets, and lab write-ups.",
-            color: "#6d5ce8"
-        },
-        {
-            id: "list-exams",
-            tag: "EXAM PREP",
-            name: "Quizzes & Exams",
-            description: "Review guides, practice tests, and flashcards.",
-            color: "#0d9488"
-        },
-        {
-            id: "list-projects",
-            tag: "PROJECTS",
-            name: "Group Projects",
-            description: "Shared deliverables, slides, and research milestones.",
-            color: "#d97706"
-        },
-        {
-            id: "list-reading",
-            tag: "STUDY",
-            name: "Readings & Notes",
-            description: "Chapter summaries and lecture review tasks.",
-            color: "#2563eb"
-        }
-    ];
-
-    const DEFAULT_TASKS = [
-        {
-            id: "task-1",
-            title: "Finish Problem Set 4 (Algorithms)",
-            listId: "list-homework",
-            dueDate: offsetDate(1),
-            priority: "high",
-            completed: false,
-            notes: "Double-check shortest-path proofs before uploading.",
-            updatedAt: new Date().toISOString()
-        },
-        {
-            id: "task-2",
-            title: "Review Biology Chapter 5–6 Flashcards",
-            listId: "list-exams",
-            dueDate: offsetDate(3),
-            priority: "medium",
-            completed: false,
-            notes: "Focus on cellular respiration steps for Friday's quiz.",
-            updatedAt: new Date().toISOString()
-        },
-        {
-            id: "task-3",
-            title: "Outline Group Presentation Slides",
-            listId: "list-projects",
-            dueDate: offsetDate(5),
-            priority: "medium",
-            completed: false,
-            notes: "Share draft outline with teammates by evening.",
-            updatedAt: new Date().toISOString()
-        },
-        {
-            id: "task-4",
-            title: "Summarize Ethics Reading (Pages 42–60)",
-            listId: "list-reading",
-            dueDate: offsetDate(-1),
-            priority: "low",
-            completed: true,
-            notes: "Key takeaways saved in study notebook.",
-            updatedAt: new Date().toISOString()
-        }
-    ];
-
-    const readJson = (key, fallback) => {
-        try {
-            const raw = window.localStorage.getItem(key);
-            return raw ? JSON.parse(raw) : fallback;
-        } catch {
-            return fallback;
-        }
-    };
-
-    const writeJson = (key, value) => {
-        try {
-            window.localStorage.setItem(key, JSON.stringify(value));
-        } catch {
-            // Ignore storage errors in restricted contexts.
-        }
-    };
-
-    const ensureSeeded = () => {
-        try {
-            if (!window.localStorage.getItem(KEYS.seeded)) {
-                writeJson(KEYS.lists, DEFAULT_LISTS);
-                writeJson(KEYS.tasks, DEFAULT_TASKS);
-                window.localStorage.setItem(KEYS.seeded, "1");
-            }
-        } catch {
-            // Memory fallback if storage is unavailable.
-        }
-    };
-
-    ensureSeeded();
-
-    const normalizeTask = (task) => ({
-        ...task,
-        listId: task.listId ?? task.subjectId ?? ""
+    const mapList = (row) => ({
+        id: row.id,
+        tag: row.tag,
+        name: row.name,
+        description: row.description || "",
+        color: row.color || "#6d5ce8"
     });
 
+    const mapTask = (row) => ({
+        id: row.id,
+        title: row.title,
+        listId: row.subject_id || "",
+        dueDate: row.due_date || "",
+        priority: row.priority || "medium",
+        completed: Boolean(row.completed),
+        notes: row.notes || "",
+        updatedAt: row.updated_at || row.created_at || ""
+    });
+
+    const replaceById = (items, item) => {
+        const index = items.findIndex((existing) => existing.id === item.id);
+        if (index === -1) return [item, ...items];
+        return items.map((existing) => (existing.id === item.id ? item : existing));
+    };
+
+    const initialize = async () => {
+        const user = await requireCurrentUser();
+        if (loadedUserId === user.id) return;
+
+        if (initializationPromise) {
+            await initializationPromise.catch(() => {});
+            if (loadedUserId === user.id) return;
+        }
+
+        initializingUserId = user.id;
+        lists = [];
+        tasks = [];
+        loadedUserId = null;
+
+        initializationPromise = (async () => {
+            const [listResult, taskResult] = await Promise.all([
+                window.sb
+                    .from("subjects")
+                    .select(LIST_COLUMNS)
+                    .eq("user_id", user.id)
+                    .order("created_at", { ascending: true }),
+                window.sb
+                    .from("tasks")
+                    .select(TASK_COLUMNS)
+                    .eq("user_id", user.id)
+                    .order("created_at", { ascending: false })
+            ]);
+
+            if (listResult.error) throw listResult.error;
+            if (taskResult.error) throw taskResult.error;
+
+            lists = (listResult.data || []).map(mapList);
+            tasks = (taskResult.data || []).map(mapTask);
+            loadedUserId = user.id;
+        })();
+
+        try {
+            await initializationPromise;
+        } finally {
+            if (initializingUserId === user.id) {
+                initializationPromise = null;
+                initializingUserId = null;
+            }
+        }
+    };
+
+    const ensureInitialized = async () => {
+        await initialize();
+        const user = await requireCurrentUser();
+        if (loadedUserId !== user.id) {
+            await initialize();
+        }
+        return user;
+    };
+
     window.StudentFlowAPI = {
-        getUser() {
-            return readJson(KEYS.user, { name: "Student", email: "student@university.edu" });
+        initialize,
+
+        async getUser() {
+            const { data: authData, error: authError } = await window.sb.auth.getUser();
+            const user = authData?.user;
+            if (authError || !user) {
+                const error = new Error("Your authentication session is no longer valid.");
+                error.name = "AuthSessionError";
+                throw error;
+            }
+
+            const readProfile = () => window.sb
+                .from("profiles")
+                .select("id, full_name")
+                .eq("id", user.id)
+                .maybeSingle();
+
+            let { data: profile, error: profileError } = await readProfile();
+            if (profileError) throw profileError;
+
+            const metadata = user.user_metadata || {};
+            const fullName = [metadata.full_name, metadata.name]
+                .find((value) => typeof value === "string" && value.trim())
+                ?.trim();
+
+            if (!profile && fullName) {
+                const { error: insertError } = await window.sb.from("profiles").insert({
+                    id: user.id,
+                    full_name: fullName,
+                    email_address: user.email
+                });
+
+                const { data: savedProfile, error: rereadError } = await readProfile();
+                if (rereadError) throw rereadError;
+                if (!savedProfile && insertError) throw insertError;
+                profile = savedProfile;
+            } else if (profile && !String(profile.full_name || "").trim() && fullName) {
+                const { error: updateError } = await window.sb
+                    .from("profiles")
+                    .update({ full_name: fullName })
+                    .eq("id", user.id);
+                if (updateError) throw updateError;
+
+                const { data: updatedProfile, error: rereadError } = await readProfile();
+                if (rereadError) throw rereadError;
+                profile = updatedProfile;
+            }
+
+            const name = typeof profile?.full_name === "string" ? profile.full_name.trim() : "";
+            return {
+                id: user.id,
+                status: !profile ? "missing" : name ? "ready" : "missing-name",
+                name: !profile ? "Profile not found" : name || "Name not set",
+                email: user.email || "Email unavailable"
+            };
         },
 
         clearUser() {
-            try {
-                window.localStorage.removeItem(KEYS.user);
-            } catch {
-                // Ignore.
-            }
+            lists = [];
+            tasks = [];
+            loadedUserId = null;
+            initializationPromise = null;
+            initializingUserId = null;
         },
 
         getLists() {
-            return readJson(KEYS.lists, []);
+            return lists.map((list) => ({ ...list }));
         },
 
-        saveList(list) {
-            const lists = this.getLists();
-            if (list.id) {
-                const next = lists.map((item) => (item.id === list.id ? { ...item, ...list } : item));
-                writeJson(KEYS.lists, next);
-                return next;
-            }
-            const created = {
-                ...list,
-                id: `list-${Date.now()}`
+        async saveList(list) {
+            const user = await ensureInitialized();
+            const payload = {
+                tag: String(list.tag || "").trim(),
+                name: String(list.name || "").trim(),
+                description: String(list.description || "").trim() || null,
+                color: list.color || "#6d5ce8"
             };
-            const next = [created, ...lists];
-            writeJson(KEYS.lists, next);
-            return next;
+            const result = list.id
+                ? await window.sb
+                    .from("subjects")
+                    .update({ ...payload, updated_at: new Date().toISOString() })
+                    .eq("id", list.id)
+                    .eq("user_id", user.id)
+                    .select(LIST_COLUMNS)
+                    .single()
+                : await window.sb
+                    .from("subjects")
+                    .insert({ ...payload, user_id: user.id })
+                    .select(LIST_COLUMNS)
+                    .single();
+
+            if (result.error) throw result.error;
+            lists = replaceById(lists, mapList(result.data));
+            return this.getLists();
         },
 
-        deleteList(listId) {
-            const lists = this.getLists().filter((item) => item.id !== listId);
-            writeJson(KEYS.lists, lists);
+        async deleteList(listId) {
+            const user = await ensureInitialized();
+            const { error: unlinkError } = await window.sb
+                .from("tasks")
+                .update({ subject_id: null })
+                .eq("subject_id", listId)
+                .eq("user_id", user.id);
+            if (unlinkError) throw unlinkError;
 
-            const tasks = this.getTasks().map((task) =>
-                task.listId === listId ? { ...task, listId: "" } : task
-            );
-            writeJson(KEYS.tasks, tasks);
-            return lists;
+            tasks = tasks.map((task) => task.listId === listId ? { ...task, listId: "" } : task);
+
+            const { error: deleteError } = await window.sb
+                .from("subjects")
+                .delete()
+                .eq("id", listId)
+                .eq("user_id", user.id);
+            if (deleteError) throw deleteError;
+
+            lists = lists.filter((list) => list.id !== listId);
+            return this.getLists();
         },
 
         getTasks() {
-            return readJson(KEYS.tasks, []).map(normalizeTask);
+            return tasks.map((task) => ({ ...task }));
         },
 
-        saveTask(task) {
-            const tasks = this.getTasks();
-            const now = new Date().toISOString();
-            const normalized = normalizeTask(task);
-            if (normalized.id) {
-                const next = tasks.map((item) =>
-                    item.id === normalized.id ? { ...item, ...normalized, updatedAt: now } : item
-                );
-                writeJson(KEYS.tasks, next);
-                return next;
-            }
-            const created = {
-                completed: false,
-                ...normalized,
-                id: `task-${Date.now()}`,
-                updatedAt: now
+        async saveTask(task) {
+            const user = await ensureInitialized();
+            const normalized = {
+                title: String(task.title || "").trim(),
+                subject_id: task.listId || null,
+                due_date: task.dueDate || null,
+                priority: task.priority || "medium",
+                completed: Boolean(task.completed),
+                notes: String(task.notes || "").trim() || null
             };
-            const next = [created, ...tasks];
-            writeJson(KEYS.tasks, next);
-            return next;
+            const result = task.id
+                ? await window.sb
+                    .from("tasks")
+                    .update({ ...normalized, updated_at: new Date().toISOString() })
+                    .eq("id", task.id)
+                    .eq("user_id", user.id)
+                    .select(TASK_COLUMNS)
+                    .single()
+                : await window.sb
+                    .from("tasks")
+                    .insert({ ...normalized, user_id: user.id })
+                    .select(TASK_COLUMNS)
+                    .single();
+
+            if (result.error) throw result.error;
+            tasks = replaceById(tasks, mapTask(result.data));
+            return this.getTasks();
         },
 
-        toggleTask(taskId) {
-            const now = new Date().toISOString();
-            const next = this.getTasks().map((task) =>
-                task.id === taskId ? { ...task, completed: !task.completed, updatedAt: now } : task
-            );
-            writeJson(KEYS.tasks, next);
-            return next;
+        async toggleTask(taskId) {
+            const user = await ensureInitialized();
+            const task = tasks.find((item) => item.id === taskId);
+            if (!task) return this.getTasks();
+
+            const { data, error } = await window.sb
+                .from("tasks")
+                .update({ completed: !task.completed, updated_at: new Date().toISOString() })
+                .eq("id", taskId)
+                .eq("user_id", user.id)
+                .select(TASK_COLUMNS)
+                .single();
+            if (error) throw error;
+
+            tasks = replaceById(tasks, mapTask(data));
+            return this.getTasks();
         },
 
-        deleteTask(taskId) {
-            const next = this.getTasks().filter((task) => task.id !== taskId);
-            writeJson(KEYS.tasks, next);
-            return next;
+        async deleteTask(taskId) {
+            const user = await ensureInitialized();
+            const { error } = await window.sb
+                .from("tasks")
+                .delete()
+                .eq("id", taskId)
+                .eq("user_id", user.id);
+            if (error) throw error;
+
+            tasks = tasks.filter((task) => task.id !== taskId);
+            return this.getTasks();
         },
 
-        clearCompletedTasks() {
-            const next = this.getTasks().filter((task) => !task.completed);
-            writeJson(KEYS.tasks, next);
-            return next;
+        async clearCompletedTasks() {
+            const user = await ensureInitialized();
+            const { error } = await window.sb
+                .from("tasks")
+                .delete()
+                .eq("completed", true)
+                .eq("user_id", user.id);
+            if (error) throw error;
+
+            tasks = tasks.filter((task) => !task.completed);
+            return this.getTasks();
         }
     };
 })();

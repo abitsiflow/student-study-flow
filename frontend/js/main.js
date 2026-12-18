@@ -5,6 +5,7 @@
 (async () => {
     const user = await window.studentFlowAuth;
     if (!user) return;
+    const api = window.StudentFlowAPI;
 
     const escapeHtml = (value) =>
         String(value ?? "")
@@ -67,35 +68,99 @@
         });
     };
 
+    const showDataError = (target, error) => {
+        console.error("Supabase data request failed:", error);
+        document.querySelectorAll("[data-nav-lists-count], [data-nav-tasks-count]").forEach((el) => {
+            el.textContent = "—";
+        });
+        if (target) {
+            target.innerHTML = `
+                <div class="empty-state" role="alert">
+                    <h3>Couldn’t sync your data</h3>
+                    <p>Check your connection and reload. Your tasks and lists were not replaced with local data.</p>
+                </div>
+            `;
+        }
+    };
+
     window.StudentFlowUI = {
         escapeHtml,
         formatDueMeta,
         priorityBadge,
-        refreshNavCounts
+        refreshNavCounts,
+        showDataError
     };
 
-    document.addEventListener("DOMContentLoaded", () => {
-        if (api) {
-            const user = api.getUser();
-            const displayName = user?.name?.trim() || "Student";
-            const initials = displayName
-                .split(/\s+/)
-                .slice(0, 2)
-                .map((part) => part[0]?.toUpperCase() || "")
-                .join("") || "S";
+    const updateAccountElements = ({ name, email }) => {
+        const displayName = name || "Profile unavailable";
+        const initials = displayName
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((part) => part[0]?.toUpperCase() || "")
+            .join("") || "?";
+        document.querySelectorAll("[data-user-name]").forEach((el) => {
+            el.textContent = displayName;
+        });
+        document.querySelectorAll("[data-user-email]").forEach((el) => {
+            el.textContent = email || "";
+        });
+        document.querySelectorAll("[data-user-initials]").forEach((el) => {
+            el.textContent = initials;
+        });
+    };
 
-            document.querySelectorAll("[data-user-name]").forEach((el) => {
-                el.textContent = displayName;
-            });
-            document.querySelectorAll("[data-user-email]").forEach((el) => {
-                el.textContent = user?.email || "student@university.edu";
-            });
-            document.querySelectorAll("[data-user-initials]").forEach((el) => {
-                el.textContent = initials;
-            });
+    let accountRequestVersion = 0;
+    const syncAccountUI = async (accountUser) => {
+        const requestVersion = ++accountRequestVersion;
+        updateAccountElements({ name: "Loading profile…", email: accountUser?.email });
+
+        try {
+            if (!api?.getUser) throw new Error("Profile service is unavailable.");
+            const profile = await api.getUser();
+            if (requestVersion !== accountRequestVersion) return;
+            updateAccountElements(profile);
+        } catch (error) {
+            if (requestVersion !== accountRequestVersion) return;
+
+            if (error?.name === "AuthSessionError") {
+                updateAccountElements({ name: "Session expired", email: "" });
+                api?.clearUser();
+                window.location.replace("../login.html");
+                return;
+            }
+
+            console.error("Could not load the signed-in user's profile:", error);
+            updateAccountElements({ name: "Profile unavailable", email: accountUser?.email });
         }
+    };
 
-        refreshNavCounts();
+    const initializeAppShell = () => {
+        window.sb.auth.onAuthStateChange((event, session) => {
+            if (session?.user) {
+                // Defer Supabase requests until the auth callback has returned.
+                Promise.resolve().then(async () => {
+                    try {
+                        await api?.initialize();
+                        refreshNavCounts();
+                        window.dispatchEvent(new Event("studentflow:data-refresh"));
+                    } catch (error) {
+                        showDataError(null, error);
+                    }
+                    await syncAccountUI(session.user);
+                });
+            } else if (event === "SIGNED_OUT" || event === "INITIAL_SESSION") {
+                accountRequestVersion += 1;
+                updateAccountElements({ name: "Signed out", email: "" });
+                api?.clearUser();
+                window.location.replace("../login.html");
+            }
+        });
+        void syncAccountUI(user);
+
+        api?.initialize()
+            .then(refreshNavCounts)
+            .catch((error) => showDataError(null, error));
 
         const sidebar = document.getElementById("app-sidebar");
         const backdrop = document.querySelector("[data-sidebar-backdrop]");
@@ -139,5 +204,11 @@
                 }
             });
         });
-    });
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeAppShell, { once: true });
+    } else {
+        initializeAppShell();
+    }
 })();

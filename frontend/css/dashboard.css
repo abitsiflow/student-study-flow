@@ -171,6 +171,23 @@
     min-width: 0;
 }
 
+.app-topbar__right {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12px;
+}
+
+.app-topbar__user {
+    max-width: min(32vw, 180px);
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .menu-toggle {
     display: none;
     width: 44px;

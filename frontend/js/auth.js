@@ -1,5 +1,4 @@
 (() => {
-    const USER_STORAGE_KEY = "student-flow-user";
     const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     const eyeOpenSvg =
@@ -100,14 +99,6 @@
         });
     });
 
-    const saveLocalUser = (user) => {
-        try {
-            window.localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
-        } catch {
-            // Ignore storage errors in restricted environments.
-        }
-    };
-
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
         setAlert("");
@@ -155,7 +146,6 @@
                 return;
             }
 
-            saveLocalUser({ name: derivedName, email });
             window.location.href = "pages/dashboard.html";
         } catch (error) {
             setAlert(error.message || "Could not sign in. Please try again.");

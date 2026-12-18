@@ -15,6 +15,13 @@
     const form = document.getElementById("list-form");
     const modalTitle = document.getElementById("list-modal-title");
 
+    try {
+        await api.initialize();
+    } catch (error) {
+        ui.showDataError(grid, error);
+        return;
+    }
+
     let searchQuery = "";
 
     const renderLists = () => {
@@ -111,7 +118,7 @@
         modal.showModal();
     };
 
-    document.addEventListener("click", (event) => {
+    document.addEventListener("click", async (event) => {
         if (event.target.closest("[data-add-list]")) {
             openListModal(null);
             return;
@@ -126,8 +133,12 @@
         const delBtn = event.target.closest("[data-delete-list]");
         if (delBtn) {
             const id = delBtn.getAttribute("data-delete-list");
-            api.deleteList(id);
-            renderLists();
+            try {
+                await api.deleteList(id);
+                renderLists();
+            } catch (error) {
+                ui.showDataError(grid, error);
+            }
         }
     });
 
@@ -135,28 +146,34 @@
         btn.addEventListener("click", () => modal.close());
     });
 
-    form?.addEventListener("submit", (event) => {
+    form?.addEventListener("submit", async (event) => {
         event.preventDefault();
         const data = new FormData(form);
         const tag = String(data.get("tag") || "").trim();
         const name = String(data.get("name") || "").trim();
         if (!tag || !name) return;
 
-        api.saveList({
-            id: String(data.get("id") || "") || undefined,
-            tag,
-            name,
-            description: String(data.get("description") || "").trim(),
-            color: String(data.get("color") || "#6d5ce8")
-        });
-        modal.close();
-        renderLists();
+        try {
+            await api.saveList({
+                id: String(data.get("id") || "") || undefined,
+                tag,
+                name,
+                description: String(data.get("description") || "").trim(),
+                color: String(data.get("color") || "#6d5ce8")
+            });
+            modal.close();
+            renderLists();
+        } catch (error) {
+            ui.showDataError(grid, error);
+        }
     });
 
     searchInput?.addEventListener("input", (event) => {
         searchQuery = event.target.value.trim();
         renderLists();
     });
+
+    window.addEventListener("studentflow:data-refresh", renderLists);
 
     renderLists();
 })();
