@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">Locked in! student mascot</title>
+  <defs>
+    <clipPath id="badge"><rect x="2" y="2" width="92" height="92" rx="23"/></clipPath>
+  </defs>
+  <g clip-path="url(#badge)">
+    <path fill="#b9cbb6" d="M0 0h96v96H0z"/>
+    <!-- Shoulders and hoodie -->
+    <path fill="#354b48" stroke="#202f30" stroke-width="3" d="M5 96c3-18 15-28 32-31h22c17 3 29 13 32 31z"/>
+    <path fill="#e3aa80" stroke="#263231" stroke-width="3" d="M37 57h22v14l-11 9-11-9z"/>
+    <path fill="#668078" stroke="#263b38" stroke-width="3" stroke-linejoin="round" d="m35 66 13 13-12 8-12-16zm26 0L48 79l12 8 12-16z"/>
+    <!-- Headphones behind the face -->
+    <path fill="none" stroke="#202b2d" stroke-width="8" stroke-linecap="round" d="M19 47V36C19 18 31 8 48 8s29 10 29 28v11"/>
+    <path fill="none" stroke="#61736b" stroke-width="3" d="M20 33C22 19 33 12 48 12s26 7 28 21"/>
+    <path fill="#273638" stroke="#1c292b" stroke-width="2" d="M20 35c-7 0-9 5-9 13s3 13 10 13l5-4V39zm56 0c7 0 9 5 9 13s-3 13-10 13l-5-4V39z"/>
+    <!-- Face and hair -->
+    <path fill="#e9b58d" stroke="#273332" stroke-width="3" stroke-linejoin="round" d="M25 32c0-13 46-13 46 0l-3 20-9 12-11 6-11-6-9-12z"/>
+    <path fill="#293332" d="M24 40c-5-20 8-29 24-29s29 9 24 29l-6-6-3-10c-11 5-23 4-35 2l1 10z"/>
+    <!-- Focused eyes -->
+    <path fill="#293332" d="m30 37 14 5-2 4-12-6zm36 0-14 5 2 4 12-6z"/>
+    <path fill="#fff0d8" stroke="#293332" stroke-width="2" stroke-linejoin="round" d="m31 44 11 3-6 3-5-3zm34 0-11 3 6 3 5-3z"/>
+    <path fill="#293332" d="M36 46h4v4h-4zm20 0h4v4h-4z"/>
+    <path fill="none" stroke="#8b5947" stroke-width="2.4" stroke-linecap="round" d="m48 47-3 9 4 1m-7 5q6-3 12 0"/>
+    <!-- Open textbook -->
+    <path fill="#e9d8a9" stroke="#243936" stroke-width="3" stroke-linejoin="round" d="M14 72q18-2 34 10 16-12 34-10l-3 16q-17-1-31 8-14-9-31-8z"/>
+    <path fill="none" stroke="#688075" stroke-width="2.5" stroke-linecap="round" d="M48 82v12M23 79q10 0 18 5m32-5q-10 0-18 5"/>
+  </g>
+  <rect x="2" y="2" width="92" height="92" rx="23" fill="none" stroke="#263b38" stroke-width="3"/>
+</svg>

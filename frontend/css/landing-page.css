@@ -33,6 +33,15 @@
     flex-shrink: 0;
 }
 
+.site-brand__name {
+    display: inline-block;
+    max-width: 12ch;
+    font-size: 2.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .site-nav {
     display: flex;
     align-items: center;
