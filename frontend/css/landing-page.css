@@ -21,7 +21,7 @@
     align-items: center;
     gap: 10px;
     color: var(--text-primary);
-    font-size: 1.05rem;
+    font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     text-decoration: none;
@@ -545,7 +545,7 @@ html[data-theme="dark"] #learn-more-card {
     .site-brand {
         grid-column: 1;
         gap: 8px;
-        font-size: 1rem;
+        font-size: 1.25rem;
     }
 
     .site-brand__mark {

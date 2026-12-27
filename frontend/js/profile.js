@@ -145,7 +145,7 @@
                 console.warn("Profile saved, but Auth metadata could not be updated:", metadataError);
                 setMessage("Name saved to your profile. Account metadata could not be refreshed.", "warning");
             } else {
-                setMessage("Your name has been updated across StudentFlow.", "success");
+                setMessage("Your name has been updated across the app.", "success");
             }
         } catch (error) {
             console.error("Could not save profile settings:", error);

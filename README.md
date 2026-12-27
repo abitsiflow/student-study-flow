@@ -1,8 +1,8 @@
-# StudentFlow
+# Locked in
 
 ## Project Proposal
 
-StudentFlow is a web-based task manager designed to help students organize coursework, track deadlines, and plan their study workload in one place.
+Locked in is a web-based task manager designed to help students organize coursework, track deadlines, and plan their study workload in one place.
 
 ## Problem
 
@@ -10,7 +10,7 @@ Students often manage assignments, exams, and study goals across different apps,
 
 ## Proposed Solution
 
-StudentFlow brings student tasks and deadlines into one dashboard. Students can group tasks into custom lists, set priorities and due dates, and mark work as complete.
+Locked in brings student tasks and deadlines into one dashboard. Students can group tasks into custom lists, set priorities and due dates, and mark work as complete.
 
 ## Goals
 
